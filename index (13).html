@@ -1,0 +1,2590 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Unser&nbsp;Kochbuch">
+  <meta name="application-name" content="Unser&nbsp;Kochbuch">
+  <meta name="theme-color" content="#047857">
+  <link id="favicon-svg" rel="icon" type="image/png" href="data:image/png;base64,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">
+  <link id="apple-touch-icon" rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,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">
+  <link id="app-manifest" rel="manifest" href="">
+  <title>Unser Kochbuch – Sammlung unserer Lieblingsrezepte</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Lora:ital,wght@0,600;0,700;1,500&amp;display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #F8F6F1;
+      color: #1C231F;
+    }
+    .font-serif-editorial {
+      font-family: 'Lora', Georgia, serif;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in {
+      animation: fadeIn 0.22s ease-out forwards;
+    }
+    .swipe-transition {
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.24s ease-out;
+    }
+    .clearable-wrap {
+      position: relative;
+      display: block;
+      width: 100%;
+    }
+    .clearable-wrap > input,
+    .clearable-wrap > textarea {
+      width: 100%;
+      padding-right: 1.85rem;
+    }
+    #search-input {
+      padding-left: 2.35rem;
+      padding-right: 2.1rem;
+    }
+    .clear-field-btn {
+      position: absolute;
+      right: 0.4rem;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 1.25rem;
+      height: 1.25rem;
+      border-radius: 9999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #78716c;
+      background: rgba(248, 246, 241, 0.92);
+      font-size: 0.7rem;
+      cursor: pointer;
+      transition: color 0.15s ease, background-color 0.15s ease;
+    }
+    .clearable-wrap.is-textarea > .clear-field-btn {
+      top: 0.55rem;
+      transform: none;
+    }
+    .clear-field-btn:hover {
+      color: #1c1917;
+      background: #e7e5e4;
+    }
+    .clear-field-btn.hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col pb-24">
+
+  <!-- Obere Kopfleiste -->
+  <header class="sticky top-0 z-30 bg-[#F8F6F1]/95 backdrop-blur-md border-b border-stone-200/90">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <button type="button" onclick="cookbookApp.goHome()" class="flex items-center gap-3 text-left min-w-0 group">
+        <div class="w-10 h-10 rounded-xl bg-emerald-700 text-white flex items-center justify-center shrink-0 shadow-xs group-hover:bg-emerald-800 transition overflow-hidden">
+          <svg viewBox="0 0 100 100" class="w-full h-full" aria-hidden="true">
+            <rect width="100" height="100" rx="22" fill="#047857"></rect>
+            <path d="M50 32c-7-5-17-7-28-7v44c11 0 21 2 28 7 7-5 17-7 28-7V25c-11 0-21 2-28 7z" fill="#ffffff"></path>
+            <path d="M50 32v44" stroke="#a7f3d0" stroke-width="3"></path>
+            <path d="M30 41h12M30 49h12M30 57h9M58 41h12M58 49h12M58 57h9" stroke="#047857" stroke-width="3.2" stroke-linecap="round"></path>
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <h1 class="font-serif-editorial font-bold text-base sm:text-lg text-[#1C231F] leading-tight truncate">
+            Unser Kochbuch
+          </h1>
+          <p class="text-[11px] sm:text-xs text-stone-500 truncate">
+            Sammlung unserer Lieblingsrezepte
+          </p>
+        </div>
+      </button>
+
+      <div class="relative">
+        <button type="button" id="menu-btn" onclick="cookbookApp.toggleMenu(event)" class="px-3.5 py-2 rounded-xl bg-stone-200/75 hover:bg-stone-200 text-stone-800 text-xs sm:text-sm font-semibold flex items-center gap-2 transition">
+          <span id="sync-dot" class="w-2 h-2 rounded-full bg-emerald-600"></span>
+          <span>Menü</span>
+          <i class="fa-solid fa-chevron-down text-[10px] text-stone-500"></i>
+        </button>
+
+        <div id="menu-dropdown" class="absolute right-0 mt-2 w-56 rounded-2xl bg-white shadow-xl border border-stone-200 py-2 z-50 animate-fade-in hidden">
+          <button type="button" onclick="cookbookApp.syncNow(true)" class="w-full px-4 py-2.5 text-left text-sm text-stone-800 hover:bg-[#EDF4EF] flex items-center justify-between transition">
+            <span class="flex items-center gap-2.5 font-medium">
+              <i class="fa-solid fa-arrows-rotate text-emerald-700 w-4"></i>
+              Sync
+            </span>
+            <span id="sync-badge" class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">Aktiv</span>
+          </button>
+          <button type="button" onclick="cookbookApp.refreshApp()" class="w-full px-4 py-2.5 text-left text-sm text-stone-800 hover:bg-[#EDF4EF] flex items-center gap-2.5 font-medium transition">
+            <i class="fa-solid fa-rotate text-emerald-700 w-4"></i>
+            App aktualisieren
+          </button>
+          <button type="button" onclick="cookbookApp.downloadHtml()" class="w-full px-4 py-2.5 text-left text-sm text-stone-800 hover:bg-[#EDF4EF] flex items-center gap-2.5 font-medium transition">
+            <i class="fa-solid fa-file-arrow-down text-emerald-700 w-4"></i>
+            App speichern
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hauptbereich -->
+  <main class="flex-1 w-full max-w-4xl mx-auto px-4 sm:px-6 pt-6 space-y-6">
+    <!-- Suchleiste -->
+    <div class="relative">
+      <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-stone-400 text-sm z-10 pointer-events-none"></i>
+      <div class="clearable-wrap"><input type="text" id="search-input" oninput="cookbookApp.setSearch(this.value)" placeholder="Rezept oder Zutaten suchen (z. B. Pilze + Sahne)..." class="w-full py-3 rounded-2xl bg-white border border-stone-200/90 shadow-2xs focus:outline-none focus:ring-2 focus:ring-emerald-600/25 focus:border-emerald-600/40 text-sm text-[#1C231F] placeholder:text-stone-400" data-has-clear-btn="1"><button type="button" class="clear-field-btn hidden" aria-label="Feld leeren"><i class="fa-solid fa-xmark"></i></button></div>
+      <button type="button" id="clear-search" onclick="cookbookApp.clearSearch()" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-stone-400 hover:text-stone-700 p-1 z-10">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+
+    <!-- Sammlungen-Startseite -->
+    <section id="home-section" class="space-y-5 animate-fade-in">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="font-serif-editorial text-xl sm:text-2xl font-bold text-[#1C231F]">Unsere Sammlungen</h2>
+          <p class="text-xs sm:text-sm text-stone-500 mt-0.5">Wähle eine Sammlung oder lege ein neues Rezept an</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="cookbookApp.openRecipeModal()" class="px-3.5 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs sm:text-sm font-semibold flex items-center gap-1.5 shadow-2xs transition">
+            <i class="fa-solid fa-plus text-xs"></i>
+            <span>Neues Rezept</span>
+          </button>
+          <button type="button" onclick="cookbookApp.openCollectionModal()" class="px-3.5 py-2 rounded-xl bg-[#EDF4EF] hover:bg-[#DFECE3] text-emerald-900 border border-emerald-900/10 text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition">
+            <i class="fa-solid fa-folder-plus text-emerald-700"></i>
+            <span>Neue Sammlung</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="collections-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5"></div>
+    </section>
+
+    <!-- Rezeptliste -->
+    <section id="list-section" class="hidden space-y-4 animate-fade-in">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <button type="button" onclick="cookbookApp.goHome()" class="w-10 h-10 rounded-xl bg-white border border-stone-200 hover:bg-stone-100 flex items-center justify-center text-stone-700 shrink-0 transition">
+            <i class="fa-solid fa-arrow-left"></i>
+          </button>
+          <div class="min-w-0">
+            <h2 id="list-title" class="font-serif-editorial text-xl sm:text-2xl font-bold text-[#1C231F] truncate">Rezepte</h2>
+            <p id="list-subtitle" class="text-xs text-stone-500"></p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" id="edit-col-btn" onclick="cookbookApp.editActiveCollection()" class="hidden px-3 py-2 rounded-xl bg-white border border-stone-200 hover:bg-stone-100 text-stone-700 text-xs font-semibold flex items-center gap-1.5 transition">
+            <i class="fa-solid fa-pen text-[11px]"></i>
+            <span>Sammlung</span>
+          </button>
+          <button type="button" onclick="cookbookApp.openRecipeModal()" class="px-3.5 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs sm:text-sm font-semibold flex items-center gap-1.5 shadow-2xs transition">
+            <i class="fa-solid fa-plus text-xs"></i>
+            <span>Neues Rezept</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="recipes-list" class="space-y-3"></div>
+    </section>
+  </main>
+
+  <!-- Untere Navigationsleiste -->
+  <nav class="fixed bottom-0 inset-x-0 z-30 bg-[#EDF4EF]/95 backdrop-blur-md border-t border-emerald-950/10">
+    <div class="max-w-lg mx-auto px-4 h-16 grid grid-cols-3 items-center">
+      <button type="button" id="nav-home" onclick="cookbookApp.goHome()" class="h-12 flex flex-col items-center justify-center gap-1 rounded-xl bg-emerald-700/10 text-emerald-800 font-semibold transition">
+        <i class="fa-solid fa-house text-xl leading-none"></i>
+        <span class="text-[11px] leading-none">Home</span>
+      </button>
+      <button type="button" onclick="cookbookApp.openRecipeModal()" class="h-12 flex flex-col items-center justify-center gap-1 rounded-xl text-emerald-800 hover:bg-emerald-900/5 font-semibold transition">
+        <i class="fa-solid fa-plus text-2xl leading-none"></i>
+        <span class="text-[11px] leading-none">Hinzufügen</span>
+      </button>
+      <button type="button" id="nav-fav" onclick="cookbookApp.showFavorites()" class="h-12 flex flex-col items-center justify-center gap-1 rounded-xl text-emerald-800/75 hover:text-emerald-800 font-semibold transition">
+        <i class="fa-solid fa-heart text-xl leading-none"></i>
+        <span class="text-[11px] leading-none">Favoriten</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Rezept-Leseansicht -->
+  <div id="detail-modal" onclick="if (event.target === this) cookbookApp.closeDetail()" class="hidden fixed inset-0 z-40 bg-black/50 backdrop-blur-xs overflow-y-auto p-0 sm:p-6">
+    <div class="max-w-3xl mx-auto bg-white sm:rounded-3xl shadow-2xl overflow-hidden min-h-screen sm:min-h-0 animate-fade-in">
+      <div class="sticky top-0 z-10 bg-white/95 backdrop-blur-md border-b border-stone-100 px-4 sm:px-6 py-3 flex items-center justify-between gap-2">
+        <button type="button" onclick="cookbookApp.closeDetail()" class="px-3 py-2 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-800 text-xs sm:text-sm font-semibold flex items-center gap-2 transition">
+          <i class="fa-solid fa-arrow-left"></i>
+          <span>Zurück</span>
+        </button>
+
+        <div class="flex items-center gap-1.5 sm:gap-2">
+          <button type="button" onclick="cookbookApp.openCookMode()" class="px-3 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition">
+            <i class="fa-solid fa-fire-burner"></i>
+            <span>Kochmodus</span>
+          </button>
+          <button type="button" onclick="cookbookApp.editCurrentRecipe()" title="Rezept bearbeiten" class="w-9 h-9 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700 flex items-center justify-center transition">
+            <i class="fa-solid fa-pen text-sm"></i>
+          </button>
+          <button type="button" onclick="cookbookApp.askDeleteCurrentRecipe()" title="Rezept löschen" class="w-9 h-9 rounded-xl bg-stone-100 hover:bg-rose-50 text-stone-700 hover:text-rose-600 flex items-center justify-center transition">
+            <i class="fa-solid fa-trash text-sm"></i>
+          </button>
+          <button type="button" id="detail-fav-btn" onclick="cookbookApp.toggleDetailFav()" title="Favorit" class="w-9 h-9 rounded-xl bg-stone-100 hover:bg-rose-50 flex items-center justify-center transition">
+            <i id="detail-fav-icon" class="fa-regular fa-heart text-base"></i>
+          </button>
+        </div>
+      </div>
+
+      <div id="detail-img-box" class="h-56 sm:h-72 bg-[#EDF4EF] overflow-hidden">
+        <img id="detail-img" src="" alt="" class="w-full h-full object-cover">
+      </div>
+
+      <div class="p-6 sm:p-8 space-y-6">
+        <div class="space-y-1">
+          <span id="detail-col-badge" class="inline-block text-[11px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-full bg-[#EDF4EF] text-emerald-800"></span>
+          <h2 id="detail-title" class="font-serif-editorial text-2xl sm:text-3xl font-bold text-[#1C231F]"></h2>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="bg-[#F8F6F1] border border-stone-200/80 rounded-2xl p-3.5 flex items-center justify-between">
+            <span class="text-xs font-bold uppercase tracking-wider text-stone-500">Portionen</span>
+            <div class="flex items-center gap-2 bg-white border border-stone-200 rounded-xl px-2 py-1">
+              <button type="button" onclick="cookbookApp.stepServings(-1)" class="w-7 h-7 rounded-lg hover:bg-stone-100 font-bold">−</button>
+              <span id="detail-servings" class="min-w-[1.5rem] text-center font-bold text-sm">4</span>
+              <button type="button" onclick="cookbookApp.stepServings(1)" class="w-7 h-7 rounded-lg hover:bg-stone-100 font-bold">+</button>
+            </div>
+          </div>
+          <div class="bg-[#F8F6F1] border border-stone-200/80 rounded-2xl p-3.5 flex items-center justify-between">
+            <span class="text-xs font-bold uppercase tracking-wider text-stone-500">Zubereitungszeit</span>
+            <span id="detail-time" class="font-bold text-sm bg-white border border-stone-200 rounded-xl px-3 py-1.5"></span>
+          </div>
+          <div id="detail-notes-box" class="hidden sm:col-span-2 bg-[#F8F6F1] border border-stone-200/80 rounded-2xl p-4 space-y-1">
+            <span class="text-xs font-bold uppercase tracking-wider text-stone-500">Anmerkungen</span>
+            <p id="detail-notes" class="text-sm text-[#1C231F] whitespace-pre-line"></p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+          <div class="md:col-span-5 bg-[#F8F6F1]/70 rounded-2xl p-5 border border-stone-200/60 self-start">
+            <h3 class="font-serif-editorial text-lg font-bold mb-3 pb-2 border-b border-stone-200">Zutaten</h3>
+            <ul id="detail-ingredients" class="space-y-2 text-sm"></ul>
+          </div>
+          <div class="md:col-span-7 space-y-3">
+            <h3 class="font-serif-editorial text-lg font-bold pb-2 border-b border-stone-200">Zubereitung</h3>
+            <ol id="detail-steps" class="space-y-3.5 text-sm sm:text-base leading-relaxed"></ol>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Kochmodus Vollbild -->
+  <div id="cook-modal" class="hidden fixed inset-0 z-50 bg-[#1C231F] text-white flex flex-col">
+    <div class="px-4 sm:px-6 py-4 border-b border-white/10 flex items-center justify-between gap-3">
+      <div class="min-w-0">
+        <span class="text-[11px] uppercase tracking-wider text-emerald-400 font-bold">Kochmodus</span>
+        <h3 id="cook-title" class="font-serif-editorial text-lg sm:text-xl font-bold truncate"></h3>
+      </div>
+      <button type="button" onclick="cookbookApp.closeCookMode()" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs sm:text-sm font-semibold flex items-center gap-1.5 shrink-0">
+        <i class="fa-solid fa-xmark"></i>
+        <span>Beenden</span>
+      </button>
+    </div>
+    <div class="flex-1 overflow-y-auto p-5 sm:p-8 max-w-3xl w-full mx-auto space-y-6">
+      <div class="bg-white/5 rounded-2xl p-4 sm:p-5 border border-white/10">
+        <h4 class="text-xs font-bold uppercase tracking-wider text-emerald-300 mb-3">Zutaten (antippen zum Abhaken)</h4>
+        <ul id="cook-ingredients" class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm sm:text-base"></ul>
+      </div>
+      <div class="bg-white/10 rounded-3xl p-6 sm:p-8 border border-white/15 space-y-4">
+        <div class="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-emerald-300">
+          <span id="cook-step-counter">Schritt 1 von 1</span>
+          <span id="cook-step-section" class="hidden px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-200"></span>
+        </div>
+        <p id="cook-step-text" class="text-xl sm:text-2xl leading-relaxed font-medium"></p>
+      </div>
+    </div>
+    <div class="p-4 sm:p-5 border-t border-white/10 bg-[#161C18]">
+      <div class="max-w-3xl mx-auto flex items-center justify-between gap-3">
+        <button type="button" id="cook-prev-btn" onclick="cookbookApp.stepCook(-1)" class="px-5 py-3 rounded-2xl bg-white/10 hover:bg-white/20 disabled:opacity-35 text-sm font-semibold flex items-center gap-2">
+          <i class="fa-solid fa-arrow-left"></i>
+          <span>Zurück</span>
+        </button>
+        <button type="button" id="cook-next-btn" onclick="cookbookApp.stepCook(1)" class="px-6 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-sm font-semibold flex items-center gap-2">
+          <span>Nächster Schritt</span>
+          <i class="fa-solid fa-arrow-right"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Rezept anlegen / bearbeiten Modal -->
+  <div id="recipe-modal" onclick="if (event.target === this) cookbookApp.closeRecipeModal()" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-xs overflow-y-auto p-3 sm:p-6">
+    <div id="recipe-modal-card" class="bg-white rounded-3xl max-w-2xl w-full mx-auto p-5 sm:p-7 space-y-5 shadow-2xl animate-fade-in my-4 swipe-transition">
+      <div id="recipe-modal-header" class="flex flex-col gap-2 border-b border-stone-100 pb-3 touch-none">
+        <div class="w-10 h-1.5 rounded-full bg-stone-300 mx-auto"></div>
+        <div class="flex items-center justify-between">
+          <h3 id="recipe-modal-heading" class="font-serif-editorial text-xl font-bold text-[#1C231F]">Neues Rezept anlegen</h3>
+          <button type="button" onclick="cookbookApp.closeRecipeModal()" class="text-stone-400 hover:text-stone-700 p-1.5">
+            <i class="fa-solid fa-xmark text-lg"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Import-Helfer direkt im Rezept-Menü -->
+      <div class="bg-[#EDF4EF]/75 border border-emerald-900/10 rounded-2xl p-3.5 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="text-xs font-bold uppercase tracking-wider text-emerald-900">Schnell übernehmen</span>
+          <div class="flex flex-wrap gap-1.5">
+            <label class="cursor-pointer px-3 py-1.5 rounded-xl bg-white hover:bg-emerald-50 text-emerald-900 border border-emerald-900/15 text-xs font-semibold flex items-center gap-1.5 transition">
+              <i class="fa-solid fa-camera text-emerald-700"></i>
+              <span>Aus Foto / Bild auslesen</span>
+              <input type="file" id="ocr-file-input" accept="image/*" class="hidden" onchange="cookbookApp.handleOcrImage(event)">
+            </label>
+            <button type="button" onclick="cookbookApp.toggleImportPanel('link')" class="px-3 py-1.5 rounded-xl bg-white hover:bg-emerald-50 text-emerald-900 border border-emerald-900/15 text-xs font-semibold flex items-center gap-1.5 transition">
+              <i class="fa-solid fa-link text-emerald-700"></i>
+              <span>Aus Link / Text</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="import-link-panel" class="hidden space-y-2 pt-1">
+          <div class="flex flex-col sm:flex-row gap-2">
+            <div class="clearable-wrap is-textarea"><textarea id="import-input" rows="2" placeholder="Rezept-Link oder Rezepttext einfügen..." class="flex-1 px-3 py-2 rounded-xl bg-white border border-stone-200 text-xs sm:text-sm" data-has-clear-btn="1"></textarea><button type="button" class="clear-field-btn hidden" aria-label="Feld leeren"><i class="fa-solid fa-xmark"></i></button></div>
+            <button type="button" onclick="cookbookApp.runImport()" class="px-3.5 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold shrink-0 self-start sm:self-stretch">
+              Übernehmen
+            </button>
+          </div>
+          <p id="import-status" class="hidden text-xs text-emerald-900"></p>
+        </div>
+        <p id="ocr-status" class="hidden text-xs text-emerald-900"></p>
+      </div>
+
+      <form onsubmit="cookbookApp.saveRecipeForm(event)" class="space-y-4">
+        <input type="hidden" id="edit-recipe-id" value="">
+
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-stone-500 mb-1">Rezepttitel *</label>
+          <div class="clearable-wrap"><input type="text" id="rec-title" required="" placeholder="z. B. Cremige Pilzpfanne" class="w-full px-3.5 py-2.5 rounded-xl bg-[#F8F6F1] border border-stone-200 text-sm" data-has-clear-btn="1"><button type="button" class="clear-field-btn hidden" aria-label="Feld leeren"><i class="fa-solid fa-xmark"></i></button></div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-stone-500 mb-1">Sammlung</label>
+            <select id="rec-col" class="w-full px-3 py-2.5 rounded-xl bg-[#F8F6F1] border border-stone-200 text-sm"></select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-stone-500 mb-1">Portionen</label>
+            <input type="number" id="rec-servings" min="1" max="30" value="4" class="w-full px-3 py-2.5 rounded-xl bg-[#F8F6F1] border border-stone-200 text-sm">
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-stone-500 mb-1">Zubereitungszeit</label>
+            <div class="clearable-wrap"><input type="text" id="rec-time" placeholder="z. B. 25 Min." class="w-full px-3 py-2.5 rounded-xl bg-[#F8F6F1] border border-stone-200 text-sm" data-has-clear-btn="1"><button type="button" class="clear-field-btn hidden" aria-label="Feld leeren"><i class="fa-solid fa-xmark"></i></button></div>
+          </div>
+        </div>
+
+        <!-- Rezeptbild -->
+        <div class="space-y-1.5">
+          <label class="block text-xs font-bold uppercase tracking-wider text-stone-500">Rezeptfoto</label>
+          <div class="flex flex-wrap items-center gap-2">
+            <label class="cursor-pointer px-3.5 py-2 rounded-xl bg-[#F8F6F1] hover:bg-stone-200/70 border border-stone-200 text-xs font-semibold text-stone-700 flex items-center gap-2 transition">
+              <i class="fa-solid fa-image text-emerald-700"></i>
+              <span>Foto auswählen</span>
+              <input type="file" accept="image/*" class="hidden" onchange="cookbookApp.handleRecipePhotoUpload(event)">
+            </label>
+            <div class="flex-1 min-w-[180px]">
+              <div class="clearable-wrap"><input type="text" id="rec-image" placeholder="oder Bild-URL einfügen..." oninput="cookbookApp.updatePhotoPreview()" class="w-full px-3 py-2 rounded-xl bg-[#F8F6F1] border border-stone-200 text-xs" data-has-clear-btn="1"><button type="button" class="clear-field-btn hidden" aria-label="Feld leeren"><i class="fa-solid fa-xmark"></i></button></div>
+            </div>
+            <button type="button" id="clear-photo-btn" onclick="cookbookApp.clearRecipePhoto()" class="hidden px-2.5 py-2 rounded-xl bg-rose-50 text-rose-600 text-xs font-semibold">Entfernen</button>
+          </div>
+          <div id="rec-photo-preview-box" class="hidden pt-1">
+            <img id="rec-photo-preview" src="" alt="Vorschau" class="h-28 w-full object-cover rounded-2xl border border-stone-200">
+          </div>
+        </div>
+
+        <!-- Zutaten als Einzelfelder + Abschnitte -->
+        <div class="space-y-2">
+          <label class="block text-xs font-bold uppercase tracking-wider text-stone-500">Zutaten</label>
+          <div id="ingredient-rows" class="space-y-2"></div>
+          <div class="flex flex-wrap items-center gap-2 pt-1">
+            <button type="button" onclick="cookbookApp.addIngredientRow()" class="px-3 py-1.5 rounded-xl bg-[#EDF4EF] hover:bg-[#DFECE3] text-emerald-900 border border-emerald-900/10 text-xs font-semibold flex items-center gap-1.5 transition">
+              <i class="fa-solid fa-plus text-[11px]"></i>
+              <span>Zutat hinzufügen</span>
+            </button>
+            <button type="button" onclick="cookbookApp.addIngredientSectionRow()" class="px-3 py-1.5 rounded-xl bg-[#F8F6F1] hover:bg-stone-200/70 text-stone-700 border border-stone-200 text-xs font-semibold flex items-center gap-1.5 transition">
+              <i class="fa-solid fa-layer-group text-emerald-700 text-[11px]"></i>
+              <span>Abschnitt hinzufügen</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Zubereitungsschritte als Einzelfelder + Abschnitte -->
+        <div class="space-y-2">
+          <label class="block text-xs font-bold uppercase tracking-wider text-stone-500">Zubereitungsschritte</label>
+          <div id="step-rows" class="space-y-2"></div>
+          <div class="flex flex-wrap items-center gap-2 pt-1">
+            <button type="button" onclick="cookbookApp.addStepRow()" class="px-3 py-1.5 rounded-xl bg-[#EDF4EF] hover:bg-[#DFECE3] text-emerald-900 border border-emerald-900/10 text-xs font-semibold flex items-center gap-1.5 transition">
+              <i class="fa-solid fa-plus text-[11px]"></i>
+              <span>Schritt hinzufügen</span>
+            </button>
+            <button type="button" onclick="cookbookApp.addStepSectionRow()" class="px-3 py-1.5 rounded-xl bg-[#F8F6F1] hover:bg-stone-200/70 text-stone-700 border border-stone-200 text-xs font-semibold flex items-center gap-1.5 transition">
+              <i class="fa-solid fa-layer-group text-emerald-700 text-[11px]"></i>
+              <span>Abschnitt hinzufügen</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Anmerkungen -->
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-stone-500 mb-1">Anmerkungen</label>
+          <div class="clearable-wrap is-textarea"><textarea id="rec-notes" rows="2" placeholder="Persönliche Tipps, Varianten oder Koch-Notizen..." class="w-full px-3.5 py-2 rounded-xl bg-[#F8F6F1] border border-stone-200 text-sm" data-has-clear-btn="1"></textarea><button type="button" class="clear-field-btn hidden" aria-label="Feld leeren"><i class="fa-solid fa-xmark"></i></button></div>
+        </div>
+
+        <div class="flex justify-end gap-2 pt-2 border-t border-stone-100">
+          <button type="button" onclick="cookbookApp.closeRecipeModal()" class="px-4 py-2.5 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700 text-xs sm:text-sm font-semibold">Abbrechen</button>
+          <button type="submit" class="px-5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs sm:text-sm font-semibold">Speichern</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Sammlung anlegen / bearbeiten Modal -->
+  <div id="collection-modal" onclick="if (event.target === this) cookbookApp.closeCollectionModal()" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 space-y-4 shadow-2xl animate-fade-in">
+      <div class="flex items-center justify-between border-b border-stone-100 pb-3">
+        <h3 id="col-modal-heading" class="font-serif-editorial text-xl font-bold text-[#1C231F]">Neue Sammlung</h3>
+        <button type="button" onclick="cookbookApp.closeCollectionModal()" class="text-stone-400 hover:text-stone-700 p-1">
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+      </div>
+      <form onsubmit="cookbookApp.saveCollectionForm(event)" class="space-y-3.5">
+        <input type="hidden" id="edit-col-id" value="">
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-stone-500 mb-1">Name der Sammlung *</label>
+          <div class="clearable-wrap"><input type="text" id="col-name" required="" placeholder="z. B. Pasta, Backen, Schnell &amp; Einfach" class="w-full px-3.5 py-2.5 rounded-xl bg-[#F8F6F1] border border-stone-200 text-sm" data-has-clear-btn="1"><button type="button" class="clear-field-btn hidden" aria-label="Feld leeren"><i class="fa-solid fa-xmark"></i></button></div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-stone-500 mb-1">Symbol</label>
+          <select id="col-icon" class="w-full px-3.5 py-2.5 rounded-xl bg-[#F8F6F1] border border-stone-200 text-sm">
+            <option value="fa-utensils">Besteck</option>
+            <option value="fa-cake-candles">Kuchen</option>
+            <option value="fa-bowl-food">Schüssel</option>
+            <option value="fa-leaf">Blatt</option>
+            <option value="fa-mug-hot">Tasse</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-stone-500 mb-1">Titelbild</label>
+          <div class="flex items-center gap-2">
+            <label class="cursor-pointer px-3 py-2 rounded-xl bg-[#F8F6F1] hover:bg-stone-200/70 border border-stone-200 text-xs font-semibold text-stone-700 flex items-center gap-1.5 shrink-0">
+              <i class="fa-solid fa-image text-emerald-700"></i>
+              <span>Foto wählen</span>
+              <input type="file" accept="image/*" class="hidden" onchange="cookbookApp.handleCollectionPhotoUpload(event)">
+            </label>
+            <div class="flex-1 min-w-0">
+              <div class="clearable-wrap"><input type="text" id="col-image" placeholder="oder Bild-URL..." class="w-full px-3 py-2 rounded-xl bg-[#F8F6F1] border border-stone-200 text-xs" data-has-clear-btn="1"><button type="button" class="clear-field-btn hidden" aria-label="Feld leeren"><i class="fa-solid fa-xmark"></i></button></div>
+            </div>
+          </div>
+        </div>
+        <div class="flex items-center justify-between pt-2">
+          <button type="button" id="delete-col-btn" onclick="cookbookApp.deleteEditingCollection()" class="hidden px-3 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-semibold">Löschen</button>
+          <div class="flex gap-2 ml-auto">
+            <button type="button" onclick="cookbookApp.closeCollectionModal()" class="px-4 py-2 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700 text-xs font-semibold">Abbrechen</button>
+            <button type="submit" class="px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold">Speichern</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Bestätigungsdialog -->
+  <div id="confirm-modal" onclick="if (event.target === this) cookbookApp.closeConfirm()" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-6 space-y-4 shadow-2xl animate-fade-in">
+      <h3 id="confirm-title" class="font-serif-editorial text-lg font-bold text-[#1C231F]">Löschen bestätigen</h3>
+      <p id="confirm-text" class="text-sm text-stone-600"></p>
+      <div class="flex justify-end gap-2 pt-2">
+        <button type="button" onclick="cookbookApp.closeConfirm()" class="px-4 py-2 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700 text-xs font-semibold">Abbrechen</button>
+        <button type="button" id="confirm-ok-btn" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold">Löschen</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="hidden fixed bottom-20 left-1/2 -translate-x-1/2 z-50 bg-[#1C231F] text-white text-xs sm:text-sm font-medium px-4 py-2.5 rounded-full shadow-lg"></div>
+
+  <script>
+    const SUPABASE_URL = 'https://ptpxmvnnydjwzzwkscte.supabase.co';
+    const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_bBt-1SeWa4wPch7KhlGQ9Q_5aubI9fp';
+    const SUPABASE_TABLE = 'rezepte';
+    const SUPABASE_DOC_ID = 'unser_kochbuch_hauptstand';
+
+    (function setupAppIcons() {
+      function renderBookIconPng(size) {
+        const canvas = document.createElement('canvas');
+        canvas.width = size;
+        canvas.height = size;
+        const ctx = canvas.getContext('2d');
+        const s = size / 100;
+        ctx.scale(s, s);
+
+        ctx.fillStyle = '#047857';
+        ctx.fillRect(0, 0, 100, 100);
+
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath();
+        ctx.moveTo(50, 32);
+        ctx.bezierCurveTo(43, 27, 33, 25, 22, 25);
+        ctx.lineTo(22, 69);
+        ctx.bezierCurveTo(33, 69, 43, 71, 50, 76);
+        ctx.bezierCurveTo(57, 71, 67, 69, 78, 69);
+        ctx.lineTo(78, 25);
+        ctx.bezierCurveTo(67, 25, 57, 27, 50, 32);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.strokeStyle = '#a7f3d0';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(50, 32);
+        ctx.lineTo(50, 76);
+        ctx.stroke();
+
+        ctx.strokeStyle = '#047857';
+        ctx.lineWidth = 3.2;
+        ctx.lineCap = 'round';
+        [
+          [30, 41, 42, 41],
+          [30, 49, 42, 49],
+          [30, 57, 39, 57],
+          [58, 41, 70, 41],
+          [58, 49, 70, 49],
+          [58, 57, 67, 57]
+        ].forEach(([x1, y1, x2, y2]) => {
+          ctx.beginPath();
+          ctx.moveTo(x1, y1);
+          ctx.lineTo(x2, y2);
+          ctx.stroke();
+        });
+
+        return canvas.toDataURL('image/png');
+      }
+
+      try {
+        const icon180 = renderBookIconPng(180);
+        const icon512 = renderBookIconPng(512);
+        const fav = document.getElementById('favicon-svg');
+        const apple = document.getElementById('apple-touch-icon');
+        if (fav) fav.href = icon180;
+        if (apple) apple.href = icon180;
+
+        const manifest = {
+          name: 'Unser\u00A0Kochbuch',
+          short_name: 'Unser\u00A0Kochbuch',
+          start_url: '.',
+          display: 'standalone',
+          background_color: '#F8F6F1',
+          theme_color: '#047857',
+          icons: [
+            { src: icon180, sizes: '180x180', type: 'image/png' },
+            { src: icon512, sizes: '512x512', type: 'image/png' }
+          ]
+        };
+        const blob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
+        const manifestEl = document.getElementById('app-manifest');
+        if (manifestEl) manifestEl.href = URL.createObjectURL(blob);
+      } catch (e) {
+        // Fallback ignorieren
+      }
+    })();
+
+    const STORAGE_KEY = 'unser_kochbuch_data_v3';
+
+    const INITIAL_COLLECTIONS = [
+      {
+        id: 'col-herzhaft',
+        name: 'Herzhaft',
+        icon: 'fa-utensils',
+        image: 'https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=900&q=80'
+      },
+      {
+        id: 'col-suess',
+        name: 'Süß',
+        icon: 'fa-cake-candles',
+        image: 'https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?auto=format&fit=crop&w=900&q=80'
+      }
+    ];
+
+    const INITIAL_RECIPES = [
+      {
+        id: 'rec-1',
+        title: 'Cremige Tagliatelle mit Waldpilzen & Thymian',
+        collectionId: 'col-herzhaft',
+        time: '25 Min.',
+        servings: 4,
+        favorite: true,
+        notes: 'Schmeckt besonders aromatisch mit frisch geriebenem Parmesan.',
+        image: 'https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?auto=format&fit=crop&w=900&q=80',
+        ingredients: [
+          { amount: 400, unit: 'g', name: 'Tagliatelle' },
+          { amount: 300, unit: 'g', name: 'gemischte Pilze' },
+          { amount: 200, unit: 'ml', name: 'Kochsahne' },
+          { amount: 50, unit: 'g', name: 'Parmesan' }
+        ],
+        steps: [
+          'Tagliatelle in Salzwasser al dente garen.',
+          'Pilze in einer Pfanne kräftig anbraten, mit Sahne ablöschen und Parmesan unterrühren.',
+          'Nudeln untermengen und sofort servieren.'
+        ],
+        updatedAt: 1700000000000
+      },
+      {
+        id: 'rec-2',
+        title: 'Saftiger Apfel-Zimt-Rührkuchen',
+        collectionId: 'col-suess',
+        time: '55 Min.',
+        servings: 8,
+        favorite: true,
+        notes: 'Lauwarm mit etwas geschlagener Sahne servieren.',
+        image: 'https://images.unsplash.com/photo-1568571780765-9276ac8b75a2?auto=format&fit=crop&w=900&q=80',
+        ingredients: [
+          { amount: 3, unit: '', name: 'säuerliche Äpfel' },
+          { amount: 200, unit: 'g', name: 'weiche Butter' },
+          { amount: 160, unit: 'g', name: 'Zucker' },
+          { amount: 250, unit: 'g', name: 'Weizenmehl' }
+        ],
+        steps: [
+          'Butter und Zucker schaumig rühren, Eier und Mehl unterheben.',
+          'Apfelspalten auf dem Teig verteilen und bei 180 °C ca. 45 Minuten backen.'
+        ],
+        updatedAt: 1700000000000
+      }
+    ];
+
+    class DigitalesKochbuch {
+      constructor() {
+        this.collections = [];
+        this.recipes = [];
+        this.updatedAt = 0;
+        this.activeCollectionId = null;
+        this.showOnlyFavs = false;
+        this.searchQuery = '';
+        this.currentRecipe = null;
+        this.currentServings = 4;
+        this.cookStepIndex = 0;
+        this.checkedCookIngredients = new Set();
+        this.confirmCallback = null;
+
+        this.loadLocal();
+        this.setupClearButtons();
+        this.render();
+        this.handleIncomingShare();
+        this.setupSwipeBack();
+        this.syncNow(false);
+        this.confirmAfterReload();
+
+        document.addEventListener('click', (e) => {
+          const btn = document.getElementById('menu-btn');
+          const dd = document.getElementById('menu-dropdown');
+          if (btn && dd && !btn.contains(e.target) && !dd.contains(e.target)) {
+            dd.classList.add('hidden');
+          }
+        });
+      }
+
+      getSupabaseHeaders(extra = {}) {
+        return {
+          'apikey': SUPABASE_PUBLISHABLE_KEY,
+          'Authorization': `Bearer ${SUPABASE_PUBLISHABLE_KEY}`,
+          'Content-Type': 'application/json',
+          ...extra
+        };
+      }
+
+      attachClearButton(field) {
+        if (!field || field.dataset.hasClearBtn === '1') return;
+        const tag = field.tagName;
+        if (tag !== 'INPUT' && tag !== 'TEXTAREA') return;
+        const type = (field.getAttribute('type') || '').toLowerCase();
+        if (['hidden', 'file', 'number', 'checkbox', 'radio'].includes(type)) return;
+
+        field.dataset.hasClearBtn = '1';
+        const wrapper = document.createElement('div');
+        wrapper.className = 'clearable-wrap' + (tag === 'TEXTAREA' ? ' is-textarea' : '');
+
+        const parent = field.parentNode;
+        if (!parent) return;
+        parent.insertBefore(wrapper, field);
+        wrapper.appendChild(field);
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'clear-field-btn hidden';
+        btn.setAttribute('aria-label', 'Feld leeren');
+        btn.innerHTML = '<i class="fa-solid fa-xmark"></i>';
+
+        const syncVisibility = () => {
+          btn.classList.toggle('hidden', !field.value);
+        };
+
+        btn.addEventListener('click', (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          field.value = '';
+          field.dispatchEvent(new Event('input', { bubbles: true }));
+          field.dispatchEvent(new Event('change', { bubbles: true }));
+          syncVisibility();
+          field.focus();
+        });
+
+        field.addEventListener('input', syncVisibility);
+        field.addEventListener('change', syncVisibility);
+        field._syncClearBtn = syncVisibility;
+        syncVisibility();
+
+        wrapper.appendChild(btn);
+      }
+
+      setupClearButtons(root = document) {
+        root.querySelectorAll('input, textarea').forEach((el) => {
+          this.attachClearButton(el);
+          if (typeof el._syncClearBtn === 'function') {
+            el._syncClearBtn();
+          }
+        });
+      }
+
+      confirmAfterReload() {
+        try {
+          const flag = sessionStorage.getItem('ukb_just_reloaded');
+          if (flag) {
+            sessionStorage.removeItem('ukb_just_reloaded');
+            const url = new URL(window.location.href);
+            if (url.searchParams.has('reload') || url.searchParams.has('_cb')) {
+              url.searchParams.delete('reload');
+              url.searchParams.delete('_cb');
+              window.history.replaceState({}, '', url.pathname + (url.search ? url.search : '') + url.hash);
+            }
+            this.toast('Neue Version wurde geladen.');
+          }
+        } catch (e) {
+          // Ignorieren
+        }
+      }
+
+      setupSwipeBack() {
+        let startX = 0;
+        let startY = 0;
+        let activeTarget = null;
+        let mode = null;
+        let currentDelta = 0;
+
+        const getSwipeSurface = () => {
+          const recModal = document.getElementById('recipe-modal');
+          const recCard = document.getElementById('recipe-modal-card');
+          if (recModal && !recModal.classList.contains('hidden') && recCard) {
+            return { el: recCard, axis: 'y', isModal: true };
+          }
+          const detailModal = document.getElementById('detail-modal');
+          if (detailModal && !detailModal.classList.contains('hidden')) {
+            const inner = detailModal.firstElementChild;
+            if (inner) return { el: inner, axis: 'x', isModal: true };
+          }
+          if (this.activeCollectionId || this.showOnlyFavs) {
+            const listSec = document.getElementById('list-section');
+            if (listSec && !listSec.classList.contains('hidden')) {
+              return { el: listSec, axis: 'x', isModal: false };
+            }
+          }
+          return null;
+        };
+
+        document.addEventListener('touchstart', (e) => {
+          if (!e.touches || e.touches.length !== 1) return;
+          const t = e.touches[0];
+          startX = t.clientX;
+          startY = t.clientY;
+          currentDelta = 0;
+          mode = null;
+          activeTarget = null;
+
+          const recModal = document.getElementById('recipe-modal');
+          const recHeader = document.getElementById('recipe-modal-header');
+          if (recModal && !recModal.classList.contains('hidden') && recHeader && recHeader.contains(e.target)) {
+            const surface = getSwipeSurface();
+            if (surface) {
+              activeTarget = surface.el;
+              mode = 'vertical-dismiss';
+              activeTarget.classList.remove('swipe-transition');
+            }
+            return;
+          }
+
+          if (startX <= 36) {
+            const surface = getSwipeSurface();
+            if (surface && surface.axis === 'x') {
+              activeTarget = surface.el;
+              mode = 'horizontal-back';
+              activeTarget.classList.remove('swipe-transition');
+            }
+          }
+        }, { passive: true });
+
+        document.addEventListener('touchmove', (e) => {
+          if (!activeTarget || !mode || !e.touches || !e.touches.length) return;
+          const t = e.touches[0];
+          const dx = t.clientX - startX;
+          const dy = t.clientY - startY;
+
+          if (mode === 'horizontal-back') {
+            if (dx > 0 && Math.abs(dx) > Math.abs(dy)) {
+              currentDelta = Math.min(dx, window.innerWidth * 0.85);
+              activeTarget.style.transform = `translateX(${currentDelta}px)`;
+              activeTarget.style.opacity = String(Math.max(0.45, 1 - currentDelta / (window.innerWidth * 1.1)));
+            }
+          } else if (mode === 'vertical-dismiss') {
+            if (dy > 0 && Math.abs(dy) > Math.abs(dx)) {
+              currentDelta = Math.min(dy, 320);
+              activeTarget.style.transform = `translateY(${currentDelta}px)`;
+              activeTarget.style.opacity = String(Math.max(0.5, 1 - currentDelta / 420));
+            }
+          }
+        }, { passive: true });
+
+        const finishGesture = () => {
+          if (!activeTarget || !mode) return;
+          const target = activeTarget;
+          const gestureMode = mode;
+          const delta = currentDelta;
+
+          activeTarget = null;
+          mode = null;
+          currentDelta = 0;
+
+          target.classList.add('swipe-transition');
+          const threshold = gestureMode === 'vertical-dismiss' ? 95 : 85;
+
+          if (delta >= threshold) {
+            const exitTransform = gestureMode === 'vertical-dismiss'
+              ? 'translateY(110px)'
+              : `translateX(${Math.min(window.innerWidth * 0.65, 320)}px)`;
+            target.style.transform = exitTransform;
+            target.style.opacity = '0';
+            setTimeout(() => {
+              target.style.transform = '';
+              target.style.opacity = '';
+              this.handleBackNavigation();
+            }, 180);
+          } else {
+            target.style.transform = '';
+            target.style.opacity = '';
+          }
+        };
+
+        document.addEventListener('touchend', finishGesture, { passive: true });
+        document.addEventListener('touchcancel', finishGesture, { passive: true });
+      }
+
+      handleBackNavigation() {
+        const confirmModal = document.getElementById('confirm-modal');
+        if (confirmModal && !confirmModal.classList.contains('hidden')) {
+          this.closeConfirm();
+          return;
+        }
+        const colModal = document.getElementById('collection-modal');
+        if (colModal && !colModal.classList.contains('hidden')) {
+          this.closeCollectionModal();
+          return;
+        }
+        const recModal = document.getElementById('recipe-modal');
+        if (recModal && !recModal.classList.contains('hidden')) {
+          this.closeRecipeModal();
+          return;
+        }
+        const cookModal = document.getElementById('cook-modal');
+        if (cookModal && !cookModal.classList.contains('hidden')) {
+          this.closeCookMode();
+          return;
+        }
+        const detailModal = document.getElementById('detail-modal');
+        if (detailModal && !detailModal.classList.contains('hidden')) {
+          this.closeDetail();
+          return;
+        }
+        if (this.searchQuery) {
+          this.clearSearch();
+          return;
+        }
+        if (this.activeCollectionId || this.showOnlyFavs) {
+          this.goHome();
+        }
+      }
+
+      escapeHtml(str) {
+        return String(str ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#039;');
+      }
+
+      toast(msg) {
+        const el = document.getElementById('toast');
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.remove('hidden');
+        clearTimeout(this._toastTimer);
+        this._toastTimer = setTimeout(() => el.classList.add('hidden'), 3000);
+      }
+
+      loadLocal() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const data = JSON.parse(raw);
+            if (Array.isArray(data.collections) && data.collections.length) {
+              this.collections = data.collections;
+            }
+            if (Array.isArray(data.recipes)) {
+              this.recipes = data.recipes;
+            }
+            this.updatedAt = data.updatedAt || 0;
+          }
+        } catch (e) {
+          // Fallback auf Startdaten
+        }
+        if (!this.collections.length) {
+          this.collections = JSON.parse(JSON.stringify(INITIAL_COLLECTIONS));
+          this.recipes = JSON.parse(JSON.stringify(INITIAL_RECIPES));
+          this.updatedAt = 0;
+        }
+      }
+
+      saveLocal(pushToCloud = true) {
+        this.updatedAt = Date.now();
+        const payload = {
+          collections: this.collections,
+          recipes: this.recipes,
+          updatedAt: this.updatedAt
+        };
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+        } catch (e) {
+          this.toast('Speicher fast voll – bitte weniger oder kleinere Fotos verwenden.');
+        }
+        if (pushToCloud) {
+          this.pushCloud(payload);
+        }
+      }
+
+      async pushCloud(payload) {
+        const badge = document.getElementById('sync-badge');
+        const dot = document.getElementById('sync-dot');
+        const ts = payload.updatedAt || Date.now();
+        try {
+          if (badge) badge.textContent = 'Speichert...';
+          const endpoint = `${SUPABASE_URL}/rest/v1/${SUPABASE_TABLE}?on_conflict=id`;
+          const res = await fetch(endpoint, {
+            method: 'POST',
+            headers: this.getSupabaseHeaders({
+              'Prefer': 'resolution=merge-duplicates,return=minimal'
+            }),
+            body: JSON.stringify([{
+              id: SUPABASE_DOC_ID,
+              daten: {
+                collections: payload.collections,
+                recipes: payload.recipes,
+                updatedAt: ts
+              },
+              aktualisiert_am: new Date(ts).toISOString()
+            }])
+          });
+          if (!res.ok) {
+            throw new Error(`Supabase HTTP ${res.status}`);
+          }
+          if (badge) badge.textContent = 'Aktiv';
+          if (dot) dot.className = 'w-2 h-2 rounded-full bg-emerald-600';
+          return true;
+        } catch (e) {
+          if (badge) badge.textContent = 'Offline';
+          if (dot) dot.className = 'w-2 h-2 rounded-full bg-amber-500';
+          return false;
+        }
+      }
+
+      async syncNow(manual = false) {
+        if (manual) this.closeMenu();
+        const badge = document.getElementById('sync-badge');
+        const dot = document.getElementById('sync-dot');
+        try {
+          if (badge) badge.textContent = 'Lädt...';
+          const endpoint = `${SUPABASE_URL}/rest/v1/${SUPABASE_TABLE}?id=eq.${encodeURIComponent(SUPABASE_DOC_ID)}&select=id,daten,aktualisiert_am&_t=${Date.now()}`;
+          const res = await fetch(endpoint, {
+            method: 'GET',
+            headers: this.getSupabaseHeaders()
+          });
+
+          if (!res.ok) {
+            throw new Error(`Supabase HTTP ${res.status}`);
+          }
+
+          const rows = await res.json();
+          const row = Array.isArray(rows) && rows.length ? rows[0] : null;
+          const remote = row && row.daten ? row.daten : null;
+
+          if (remote && Array.isArray(remote.recipes) && Array.isArray(remote.collections)) {
+            const remoteUpdated = Number(remote.updatedAt) || (row.aktualisiert_am ? Date.parse(row.aktualisiert_am) : 0) || 0;
+            if (remoteUpdated > (this.updatedAt || 0)) {
+              this.collections = remote.collections.length ? remote.collections : this.collections;
+              this.recipes = remote.recipes;
+              this.updatedAt = remoteUpdated;
+              localStorage.setItem(STORAGE_KEY, JSON.stringify({
+                collections: this.collections,
+                recipes: this.recipes,
+                updatedAt: this.updatedAt
+              }));
+              this.render();
+              if (manual) this.toast('Neueste Rezepte aus Supabase geladen.');
+            } else {
+              const pushed = await this.pushCloud({
+                collections: this.collections,
+                recipes: this.recipes,
+                updatedAt: this.updatedAt || Date.now()
+              });
+              if (manual) {
+                this.toast(pushed ? 'Rezepte sind mit Supabase synchronisiert.' : 'Lokaler Stand gespeichert (Cloud gerade nicht erreichbar).');
+              }
+            }
+          } else {
+            const pushed = await this.pushCloud({
+              collections: this.collections,
+              recipes: this.recipes,
+              updatedAt: this.updatedAt || Date.now()
+            });
+            if (manual) {
+              this.toast(pushed ? 'Kochbuch mit Supabase verbunden.' : 'Cloud-Speicher gerade nicht erreichbar.');
+            }
+          }
+
+          if (badge) badge.textContent = 'Aktiv';
+          if (dot) dot.className = 'w-2 h-2 rounded-full bg-emerald-600';
+        } catch (e) {
+          if (badge) badge.textContent = 'Offline';
+          if (dot) dot.className = 'w-2 h-2 rounded-full bg-amber-500';
+          if (manual) this.toast('Gerade offline – lokale Rezepte bleiben gespeichert.');
+        }
+      }
+
+      toggleMenu(e) {
+        e.stopPropagation();
+        document.getElementById('menu-dropdown').classList.toggle('hidden');
+      }
+
+      closeMenu() {
+        document.getElementById('menu-dropdown').classList.add('hidden');
+      }
+
+      async refreshApp() {
+        this.closeMenu();
+        this.toast('Lade neue App-Version...');
+
+        try {
+          sessionStorage.setItem('ukb_just_reloaded', '1');
+        } catch (e) {
+          // Ignorieren
+        }
+
+        try {
+          if ('serviceWorker' in navigator && navigator.serviceWorker.getRegistrations) {
+            const regs = await navigator.serviceWorker.getRegistrations();
+            await Promise.all(regs.map((r) => r.unregister().catch(() => false)));
+          }
+        } catch (e) {
+          // Ignorieren
+        }
+
+        try {
+          if ('caches' in window && typeof caches.keys === 'function') {
+            const keys = await caches.keys();
+            await Promise.all(keys.map((k) => caches.delete(k).catch(() => false)));
+          }
+        } catch (e) {
+          // Ignorieren
+        }
+
+        const stamp = `${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
+        const base = window.location.origin && window.location.origin !== 'null'
+          ? window.location.origin + window.location.pathname
+          : window.location.href.split('?')[0].split('#')[0];
+        const nextUrl = `${base}?_cb=${stamp}`;
+
+        try {
+          await fetch(nextUrl, {
+            cache: 'reload',
+            headers: { 'Cache-Control': 'no-cache, no-store, must-revalidate', 'Pragma': 'no-cache' }
+          });
+        } catch (e) {
+          // Ignorieren
+        }
+
+        setTimeout(() => {
+          try {
+            window.location.replace(nextUrl);
+          } catch (err) {
+            window.location.href = nextUrl;
+          }
+        }, 80);
+      }
+
+      downloadHtml() {
+        this.closeMenu();
+        const html = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+        const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'index.html';
+        a.click();
+        this.toast('index.html heruntergeladen.');
+      }
+
+      handleIncomingShare() {
+        try {
+          const params = new URLSearchParams(window.location.search);
+          const shared = params.get('url') || params.get('text') || params.get('title');
+          if (shared) {
+            this.openRecipeModal();
+            this.toggleImportPanel('link', true);
+            document.getElementById('import-input').value = shared;
+            this.setupClearButtons();
+            this.runImport();
+          }
+        } catch (e) {
+          // Ignorieren
+        }
+      }
+
+      setSearch(v) {
+        this.searchQuery = v.trim().toLowerCase();
+        document.getElementById('clear-search').classList.toggle('hidden', !this.searchQuery);
+        this.render();
+      }
+
+      clearSearch() {
+        this.searchQuery = '';
+        document.getElementById('search-input').value = '';
+        document.getElementById('clear-search').classList.add('hidden');
+        this.render();
+      }
+
+      goHome() {
+        this.activeCollectionId = null;
+        this.showOnlyFavs = false;
+        this.updateNavState();
+        this.render();
+      }
+
+      showFavorites() {
+        this.activeCollectionId = null;
+        this.showOnlyFavs = true;
+        this.updateNavState();
+        this.render();
+      }
+
+      openCollection(id) {
+        this.activeCollectionId = id;
+        this.showOnlyFavs = false;
+        this.updateNavState();
+        this.render();
+      }
+
+      updateNavState() {
+        const homeBtn = document.getElementById('nav-home');
+        const favBtn = document.getElementById('nav-fav');
+        if (this.showOnlyFavs) {
+          homeBtn.className = 'h-12 flex flex-col items-center justify-center gap-1 rounded-xl text-emerald-800/75 hover:text-emerald-800 font-semibold transition';
+          favBtn.className = 'h-12 flex flex-col items-center justify-center gap-1 rounded-xl bg-emerald-700/10 text-emerald-800 font-semibold transition';
+        } else {
+          homeBtn.className = 'h-12 flex flex-col items-center justify-center gap-1 rounded-xl bg-emerald-700/10 text-emerald-800 font-semibold transition';
+          favBtn.className = 'h-12 flex flex-col items-center justify-center gap-1 rounded-xl text-emerald-800/75 hover:text-emerald-800 font-semibold transition';
+        }
+      }
+
+      render() {
+        const homeEl = document.getElementById('home-section');
+        const listEl = document.getElementById('list-section');
+        const editColBtn = document.getElementById('edit-col-btn');
+
+        if (this.searchQuery) {
+          homeEl.classList.add('hidden');
+          listEl.classList.remove('hidden');
+          editColBtn.classList.add('hidden');
+          const terms = this.searchQuery.split(/[,+]+/).map(s => s.trim()).filter(Boolean);
+          const matches = this.recipes.filter(r => {
+            const text = [r.title, r.notes || '', ...(r.ingredients || []).filter(i => !i.isSection).map(i => i.name)].join(' ').toLowerCase();
+            return terms.every(t => text.includes(t));
+          });
+          document.getElementById('list-title').textContent = `Passend zu „${terms.join(' + ')}“`;
+          document.getElementById('list-subtitle').textContent = `${matches.length} ${matches.length === 1 ? 'Rezept' : 'Rezepte'}`;
+          this.renderRecipes(matches);
+          return;
+        }
+
+        if (this.showOnlyFavs) {
+          homeEl.classList.add('hidden');
+          listEl.classList.remove('hidden');
+          editColBtn.classList.add('hidden');
+          const favs = this.recipes.filter(r => r.favorite);
+          document.getElementById('list-title').textContent = 'Unsere Favoriten';
+          document.getElementById('list-subtitle').textContent = `${favs.length} ${favs.length === 1 ? 'Lieblingsrezept' : 'Lieblingsrezepte'}`;
+          this.renderRecipes(favs);
+          return;
+        }
+
+        if (this.activeCollectionId) {
+          const col = this.collections.find(c => c.id === this.activeCollectionId);
+          const recs = this.recipes.filter(r => r.collectionId === this.activeCollectionId);
+          homeEl.classList.add('hidden');
+          listEl.classList.remove('hidden');
+          editColBtn.classList.remove('hidden');
+          document.getElementById('list-title').textContent = col ? col.name : 'Rezepte';
+          document.getElementById('list-subtitle').textContent = `${recs.length} ${recs.length === 1 ? 'Rezept' : 'Rezepte'}`;
+          this.renderRecipes(recs);
+          return;
+        }
+
+        listEl.classList.add('hidden');
+        homeEl.classList.remove('hidden');
+        document.getElementById('collections-grid').innerHTML = this.collections.map(col => {
+          const count = this.recipes.filter(r => r.collectionId === col.id).length;
+          return `
+            <div onclick="cookbookApp.openCollection('${col.id}')" class="group relative h-44 sm:h-52 rounded-3xl overflow-hidden cursor-pointer border border-stone-200/80 shadow-sm hover:shadow-md transition">
+              ${col.image
+                ? `<img src="${col.image}" alt="${this.escapeHtml(col.name)}" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">`
+                : `<div class="absolute inset-0 bg-gradient-to-br from-[#DCEBE1] to-[#C2DFCC]"></div>`
+              }
+              <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/30 to-black/10"></div>
+              <div class="relative h-full p-5 sm:p-6 flex flex-col justify-end text-white">
+                <div class="w-10 h-10 rounded-xl bg-white/20 backdrop-blur-md flex items-center justify-center mb-2.5 border border-white/25">
+                  <i class="fa-solid ${col.icon || 'fa-utensils'} text-base"></i>
+                </div>
+                <h3 class="font-serif-editorial text-2xl font-bold leading-tight">${this.escapeHtml(col.name)}</h3>
+                <p class="text-xs sm:text-sm text-white/85 mt-0.5">${count} ${count === 1 ? 'Rezept' : 'Rezepte'}</p>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      renderRecipes(list) {
+        const box = document.getElementById('recipes-list');
+        if (!list.length) {
+          box.innerHTML = `<div class="bg-white rounded-3xl border border-stone-200/80 p-8 text-center text-sm text-stone-500">Keine passenden Rezepte gefunden.</div>`;
+          return;
+        }
+        box.innerHTML = list.map(r => `
+          <div onclick="cookbookApp.openDetail('${r.id}')" class="bg-white hover:bg-[#FAF9F6] rounded-2xl border border-stone-200/80 p-3 flex items-center gap-3.5 cursor-pointer shadow-2xs transition">
+            <div class="w-20 h-20 rounded-xl bg-[#EDF4EF] overflow-hidden shrink-0 flex items-center justify-center">
+              ${r.image ? `<img src="${r.image}" alt="${this.escapeHtml(r.title)}" class="w-full h-full object-cover">` : `<i class="fa-solid fa-utensils text-emerald-700/40 text-xl"></i>`}
+            </div>
+            <div class="flex-1 min-w-0">
+              <h3 class="font-serif-editorial font-bold text-base sm:text-lg text-[#1C231F] leading-snug line-clamp-2">${this.escapeHtml(r.title)}</h3>
+              ${r.time ? `<p class="text-xs text-stone-500 mt-1"><i class="fa-regular fa-clock mr-1"></i>${this.escapeHtml(r.time)}</p>` : ''}
+            </div>
+            <button type="button" onclick="event.stopPropagation(); cookbookApp.toggleListFav('${r.id}')" class="p-2">
+              <i class="${r.favorite ? 'fa-solid fa-heart text-rose-500' : 'fa-regular fa-heart text-stone-400'} text-base"></i>
+            </button>
+          </div>
+        `).join('');
+      }
+
+      toggleListFav(id) {
+        const r = this.recipes.find(x => x.id === id);
+        if (!r) return;
+        r.favorite = !r.favorite;
+        this.saveLocal(true);
+        this.render();
+      }
+
+      openDetail(id) {
+        const r = this.recipes.find(x => x.id === id);
+        if (!r) return;
+        this.currentRecipe = r;
+        this.currentServings = r.servings || 4;
+        this.renderDetail();
+        document.getElementById('detail-modal').classList.remove('hidden');
+      }
+
+      closeDetail() {
+        document.getElementById('detail-modal').classList.add('hidden');
+        this.currentRecipe = null;
+      }
+
+      stepServings(delta) {
+        const next = this.currentServings + delta;
+        if (next >= 1 && next <= 30) {
+          this.currentServings = next;
+          this.renderDetail();
+        }
+      }
+
+      toggleDetailFav() {
+        if (!this.currentRecipe) return;
+        this.currentRecipe.favorite = !this.currentRecipe.favorite;
+        this.saveLocal(true);
+        this.renderDetail();
+        this.render();
+      }
+
+      formatScaledAmount(amount, factor, unit) {
+        if (amount === null || amount === undefined || isNaN(amount)) return '';
+        const val = amount * factor;
+        const u = (unit || '').toLowerCase();
+
+        if (u === 'g' || u === 'ml') {
+          if (val >= 100) return String(Math.round(val / 5) * 5);
+          if (val >= 15) return String(Math.round(val));
+        }
+
+        const whole = Math.floor(val + 1e-6);
+        const frac = val - whole;
+        const fractions = [
+          [0.25, '1/4'],
+          [1 / 3, '1/3'],
+          [0.5, '1/2'],
+          [2 / 3, '2/3'],
+          [0.75, '3/4']
+        ];
+        for (const [f, label] of fractions) {
+          if (Math.abs(frac - f) < 0.06) {
+            return whole > 0 ? `${whole} ${label}` : label;
+          }
+        }
+        const rounded = Math.round(val * 10) / 10;
+        return String(rounded).replace('.', ',');
+      }
+
+      normalizeStepItem(step) {
+        if (typeof step === 'string') {
+          return { isSection: false, text: step };
+        }
+        if (step && typeof step === 'object') {
+          return {
+            isSection: Boolean(step.isSection),
+            text: step.text || step.name || ''
+          };
+        }
+        return { isSection: false, text: '' };
+      }
+
+      renderDetail() {
+        const r = this.currentRecipe;
+        if (!r) return;
+        const col = this.collections.find(c => c.id === r.collectionId);
+        document.getElementById('detail-col-badge').textContent = col ? col.name : 'Rezept';
+        document.getElementById('detail-title').textContent = r.title;
+
+        const imgBox = document.getElementById('detail-img-box');
+        if (r.image) {
+          document.getElementById('detail-img').src = r.image;
+          imgBox.classList.remove('hidden');
+        } else {
+          imgBox.classList.add('hidden');
+        }
+
+        document.getElementById('detail-fav-icon').className = r.favorite
+          ? 'fa-solid fa-heart text-rose-500 text-base'
+          : 'fa-regular fa-heart text-stone-600 text-base';
+        document.getElementById('detail-servings').textContent = this.currentServings;
+        document.getElementById('detail-time').textContent = r.time || '–';
+
+        const notesBox = document.getElementById('detail-notes-box');
+        if (r.notes) {
+          document.getElementById('detail-notes').textContent = r.notes;
+          notesBox.classList.remove('hidden');
+        } else {
+          notesBox.classList.add('hidden');
+        }
+
+        const factor = this.currentServings / (r.servings || 4);
+        document.getElementById('detail-ingredients').innerHTML = (r.ingredients || []).map(i => {
+          if (i && i.isSection) {
+            return `<li class="pt-3 first:pt-0 pb-1 text-xs font-bold uppercase tracking-wider text-emerald-800 border-b border-emerald-800/15">${this.escapeHtml(i.name)}</li>`;
+          }
+          const formatted = this.formatScaledAmount(i.amount, factor, i.unit);
+          const amt = formatted ? `<strong class="text-emerald-900">${formatted}${i.unit ? ' ' + this.escapeHtml(i.unit) : ''}</strong> ` : '';
+          return `<li class="border-b border-stone-200/50 pb-1.5 last:border-b-0">${amt}${this.escapeHtml(i.name)}</li>`;
+        }).join('');
+
+        let stepCounter = 0;
+        document.getElementById('detail-steps').innerHTML = (r.steps || []).map(rawStep => {
+          const item = this.normalizeStepItem(rawStep);
+          if (item.isSection) {
+            return `
+              <li class="pt-2 pb-0.5">
+                <span class="inline-block text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-xl bg-[#EDF4EF] text-emerald-900 border border-emerald-900/10">${this.escapeHtml(item.text)}</span>
+              </li>
+            `;
+          }
+          stepCounter += 1;
+          return `
+            <li class="bg-[#F8F6F1]/80 border border-stone-200/70 rounded-2xl p-4 flex gap-3.5 items-start">
+              <span class="w-7 h-7 rounded-full bg-[#EDF4EF] text-emerald-800 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">${stepCounter}</span>
+              <div class="space-y-1 flex-1">
+                <span class="block text-[11px] font-bold uppercase tracking-wider text-emerald-800/80">Schritt ${stepCounter}</span>
+                <p class="text-sm sm:text-base leading-relaxed text-[#1C231F]">${this.escapeHtml(item.text)}</p>
+              </div>
+            </li>
+          `;
+        }).join('');
+      }
+
+      getCookableSteps(recipe) {
+        const list = [];
+        let activeSection = '';
+        (recipe.steps || []).forEach(raw => {
+          const item = this.normalizeStepItem(raw);
+          if (item.isSection) {
+            activeSection = item.text;
+          } else if (item.text) {
+            list.push({ text: item.text, section: activeSection });
+          }
+        });
+        return list;
+      }
+
+      openCookMode() {
+        const r = this.currentRecipe;
+        if (!r) return;
+        this.cookStepIndex = 0;
+        this.checkedCookIngredients = new Set();
+        document.getElementById('cook-title').textContent = r.title;
+        this.renderCookMode();
+        document.getElementById('cook-modal').classList.remove('hidden');
+      }
+
+      closeCookMode() {
+        document.getElementById('cook-modal').classList.add('hidden');
+      }
+
+      toggleCookIngredient(idx) {
+        if (this.checkedCookIngredients.has(idx)) {
+          this.checkedCookIngredients.delete(idx);
+        } else {
+          this.checkedCookIngredients.add(idx);
+        }
+        this.renderCookMode();
+      }
+
+      stepCook(delta) {
+        const steps = this.getCookableSteps(this.currentRecipe || {});
+        const next = this.cookStepIndex + delta;
+        if (next >= 0 && next < steps.length) {
+          this.cookStepIndex = next;
+          this.renderCookMode();
+        }
+      }
+
+      renderCookMode() {
+        const r = this.currentRecipe;
+        if (!r) return;
+        const factor = this.currentServings / (r.servings || 4);
+        document.getElementById('cook-ingredients').innerHTML = (r.ingredients || []).map((i, idx) => {
+          if (i && i.isSection) {
+            return `<li class="sm:col-span-2 pt-2 text-xs font-bold uppercase tracking-wider text-emerald-300">${this.escapeHtml(i.name)}</li>`;
+          }
+          const checked = this.checkedCookIngredients.has(idx);
+          const formatted = this.formatScaledAmount(i.amount, factor, i.unit);
+          const label = `${formatted ? formatted + (i.unit ? ' ' + i.unit : '') + ' ' : ''}${i.name}`;
+          return `
+            <li onclick="cookbookApp.toggleCookIngredient(${idx})" class="cursor-pointer px-3 py-2 rounded-xl border ${checked ? 'bg-emerald-900/40 border-emerald-500/40 line-through text-white/50' : 'bg-white/5 border-white/10 text-white'} flex items-center gap-2 transition">
+              <i class="${checked ? 'fa-solid fa-circle-check text-emerald-400' : 'fa-regular fa-circle text-white/40'}"></i>
+              <span>${this.escapeHtml(label)}</span>
+            </li>
+          `;
+        }).join('');
+
+        const steps = this.getCookableSteps(r);
+        const safeSteps = steps.length ? steps : [{ text: 'Keine Zubereitungsschritte hinterlegt.', section: '' }];
+        const current = safeSteps[this.cookStepIndex];
+        document.getElementById('cook-step-counter').textContent = `Schritt ${this.cookStepIndex + 1} von ${safeSteps.length}`;
+        const secBadge = document.getElementById('cook-step-section');
+        if (current.section) {
+          secBadge.textContent = current.section;
+          secBadge.classList.remove('hidden');
+        } else {
+          secBadge.classList.add('hidden');
+        }
+        document.getElementById('cook-step-text').textContent = current.text;
+        document.getElementById('cook-prev-btn').disabled = this.cookStepIndex === 0;
+        document.getElementById('cook-next-btn').disabled = this.cookStepIndex >= safeSteps.length - 1;
+      }
+
+      openRecipeModal(recipeToEdit = null) {
+        const colSelect = document.getElementById('rec-col');
+        colSelect.innerHTML = this.collections.map(c =>
+          `<option value="${c.id}">${this.escapeHtml(c.name)}</option>`
+        ).join('');
+
+        document.getElementById('import-link-panel').classList.add('hidden');
+        document.getElementById('import-status').classList.add('hidden');
+        document.getElementById('ocr-status').classList.add('hidden');
+
+        const ingBox = document.getElementById('ingredient-rows');
+        const stepBox = document.getElementById('step-rows');
+        ingBox.innerHTML = '';
+        stepBox.innerHTML = '';
+
+        if (recipeToEdit) {
+          document.getElementById('recipe-modal-heading').textContent = 'Rezept bearbeiten';
+          document.getElementById('edit-recipe-id').value = recipeToEdit.id;
+          document.getElementById('rec-title').value = recipeToEdit.title || '';
+          colSelect.value = recipeToEdit.collectionId || (this.collections[0] && this.collections[0].id) || '';
+          document.getElementById('rec-servings').value = recipeToEdit.servings || 4;
+          document.getElementById('rec-time').value = recipeToEdit.time || '';
+          document.getElementById('rec-image').value = recipeToEdit.image || '';
+          document.getElementById('rec-notes').value = recipeToEdit.notes || '';
+
+          (recipeToEdit.ingredients && recipeToEdit.ingredients.length ? recipeToEdit.ingredients : [{}]).forEach(ing => {
+            if (ing && ing.isSection) {
+              this.addIngredientSectionRow(ing.name || '');
+            } else {
+              this.addIngredientRow(ing.amount ?? '', ing.unit ?? '', ing.name ?? '');
+            }
+          });
+          (recipeToEdit.steps && recipeToEdit.steps.length ? recipeToEdit.steps : ['']).forEach(st => {
+            const norm = this.normalizeStepItem(st);
+            if (norm.isSection) {
+              this.addStepSectionRow(norm.text);
+            } else {
+              this.addStepRow(norm.text);
+            }
+          });
+        } else {
+          document.getElementById('recipe-modal-heading').textContent = 'Neues Rezept anlegen';
+          document.getElementById('edit-recipe-id').value = '';
+          document.getElementById('rec-title').value = '';
+          colSelect.value = this.activeCollectionId || (this.collections[0] && this.collections[0].id) || '';
+          document.getElementById('rec-servings').value = 4;
+          document.getElementById('rec-time').value = '';
+          document.getElementById('rec-image').value = '';
+          document.getElementById('rec-notes').value = '';
+
+          this.addIngredientRow();
+          this.addIngredientRow();
+          this.addIngredientRow();
+          this.addStepRow();
+          this.addStepRow();
+          this.addStepRow();
+        }
+
+        this.updatePhotoPreview();
+        this.setupClearButtons(document.getElementById('recipe-modal'));
+        document.getElementById('recipe-modal').classList.remove('hidden');
+      }
+
+      closeRecipeModal() {
+        document.getElementById('recipe-modal').classList.add('hidden');
+      }
+
+      editCurrentRecipe() {
+        if (!this.currentRecipe) return;
+        const rec = this.currentRecipe;
+        this.openRecipeModal(rec);
+      }
+
+      askDeleteCurrentRecipe() {
+        if (!this.currentRecipe) return;
+        const rec = this.currentRecipe;
+        this.openConfirm(
+          'Rezept löschen',
+          `Möchtest du „${rec.title}“ wirklich endgültig löschen?`,
+          () => {
+            this.recipes = this.recipes.filter(r => r.id !== rec.id);
+            this.saveLocal(true);
+            this.closeDetail();
+            this.render();
+            this.toast('Rezept gelöscht.');
+          }
+        );
+      }
+
+      addIngredientSectionRow(title = '') {
+        const box = document.getElementById('ingredient-rows');
+        const row = document.createElement('div');
+        row.dataset.rowType = 'section';
+        row.className = 'flex items-center gap-2 bg-[#EDF4EF] border border-emerald-900/15 rounded-xl px-3 py-2';
+        row.innerHTML = `
+          <i class="fa-solid fa-layer-group text-emerald-800 text-xs"></i>
+          <div class="flex-1 min-w-0">
+            <input type="text" placeholder="Abschnittsname" value="${this.escapeHtml(title)}" class="ing-section-name w-full bg-transparent text-xs sm:text-sm font-bold text-emerald-950 focus:outline-none">
+          </div>
+          <button type="button" onclick="this.closest('[data-row-type]').remove()" class="text-emerald-800/60 hover:text-rose-600 px-1 shrink-0">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        `;
+        box.appendChild(row);
+        this.setupClearButtons(row);
+      }
+
+      addIngredientRow(amount = '', unit = '', name = '') {
+        const box = document.getElementById('ingredient-rows');
+        const row = document.createElement('div');
+        row.dataset.rowType = 'item';
+        row.className = 'flex items-center gap-1.5 sm:gap-2';
+        row.innerHTML = `
+          <div class="w-24 sm:w-28 shrink-0">
+            <input type="text" placeholder="Menge" value="${this.escapeHtml(amount)}" class="ing-amount w-full px-2.5 py-2 rounded-xl bg-[#F8F6F1] border border-stone-200 text-xs sm:text-sm">
+          </div>
+          <div class="w-24 sm:w-28 shrink-0">
+            <input type="text" placeholder="Einheit" value="${this.escapeHtml(unit)}" class="ing-unit w-full px-2.5 py-2 rounded-xl bg-[#F8F6F1] border border-stone-200 text-xs sm:text-sm">
+          </div>
+          <div class="flex-1 min-w-0">
+            <input type="text" placeholder="Zutat" value="${this.escapeHtml(name)}" class="ing-name w-full px-3 py-2 rounded-xl bg-[#F8F6F1] border border-stone-200 text-xs sm:text-sm">
+          </div>
+          <button type="button" onclick="this.closest('[data-row-type]').remove()" class="w-7 h-8 text-stone-400 hover:text-rose-600 flex items-center justify-center shrink-0">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        `;
+        box.appendChild(row);
+        this.setupClearButtons(row);
+      }
+
+      addStepSectionRow(title = '') {
+        const box = document.getElementById('step-rows');
+        const row = document.createElement('div');
+        row.dataset.rowType = 'section';
+        row.className = 'flex items-center gap-2 bg-[#EDF4EF] border border-emerald-900/15 rounded-xl px-3 py-2';
+        row.innerHTML = `
+          <i class="fa-solid fa-layer-group text-emerald-800 text-xs"></i>
+          <div class="flex-1 min-w-0">
+            <input type="text" placeholder="Abschnittsname" value="${this.escapeHtml(title)}" class="step-section-name w-full bg-transparent text-xs sm:text-sm font-bold text-emerald-950 focus:outline-none">
+          </div>
+          <button type="button" onclick="this.closest('[data-row-type]').remove(); cookbookApp.renumberStepRows();" class="text-emerald-800/60 hover:text-rose-600 px-1 shrink-0">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        `;
+        box.appendChild(row);
+        this.setupClearButtons(row);
+      }
+
+      addStepRow(text = '') {
+        const box = document.getElementById('step-rows');
+        const stepCount = Array.from(box.children).filter(el => el.dataset.rowType !== 'section').length + 1;
+        const row = document.createElement('div');
+        row.dataset.rowType = 'item';
+        row.className = 'step-item-card bg-[#F8F6F1] border border-stone-200 rounded-2xl p-3 space-y-1.5';
+        row.innerHTML = `
+          <div class="flex items-center justify-between">
+            <span class="step-label text-[11px] font-bold uppercase tracking-wider text-emerald-800">Schritt ${stepCount}</span>
+            <button type="button" onclick="this.closest('.step-item-card').remove(); cookbookApp.renumberStepRows();" class="text-stone-400 hover:text-rose-600 px-1.5 py-0.5 text-xs">
+              <i class="fa-solid fa-xmark"></i>
+            </button>
+          </div>
+          <textarea rows="2" placeholder="Schritt ${stepCount} beschreiben..." class="step-text w-full px-3 py-2 rounded-xl bg-white border border-stone-200/80 text-xs sm:text-sm">${this.escapeHtml(text)}</textarea>
+        `;
+        box.appendChild(row);
+        this.setupClearButtons(row);
+      }
+
+      renumberStepRows() {
+        let count = 0;
+        document.querySelectorAll('#step-rows > div').forEach((row) => {
+          if (row.dataset.rowType === 'section') return;
+          count += 1;
+          const label = row.querySelector('.step-label');
+          const ta = row.querySelector('.step-text');
+          if (label) label.textContent = `Schritt ${count}`;
+          if (ta) ta.placeholder = `Schritt ${count} beschreiben...`;
+        });
+      }
+
+      compressImageFile(file, maxDim = 900, quality = 0.78) {
+        return new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => {
+            const img = new Image();
+            img.onload = () => {
+              let w = img.width;
+              let h = img.height;
+              if (w > maxDim || h > maxDim) {
+                if (w > h) {
+                  h = Math.round((h * maxDim) / w);
+                  w = maxDim;
+                } else {
+                  w = Math.round((w * maxDim) / h);
+                  h = maxDim;
+                }
+              }
+              const canvas = document.createElement('canvas');
+              canvas.width = w;
+              canvas.height = h;
+              canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+              resolve(canvas.toDataURL('image/jpeg', quality));
+            };
+            img.onerror = reject;
+            img.src = reader.result;
+          };
+          reader.onerror = reject;
+          reader.readAsDataURL(file);
+        });
+      }
+
+      async handleRecipePhotoUpload(e) {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        try {
+          const dataUrl = await this.compressImageFile(file);
+          document.getElementById('rec-image').value = dataUrl;
+          this.updatePhotoPreview();
+          this.setupClearButtons(document.getElementById('recipe-modal'));
+        } catch (err) {
+          this.toast('Foto konnte nicht verarbeitet werden.');
+        }
+      }
+
+      clearRecipePhoto() {
+        document.getElementById('rec-image').value = '';
+        this.updatePhotoPreview();
+        this.setupClearButtons(document.getElementById('recipe-modal'));
+      }
+
+      updatePhotoPreview() {
+        const val = document.getElementById('rec-image').value.trim();
+        const box = document.getElementById('rec-photo-preview-box');
+        const img = document.getElementById('rec-photo-preview');
+        const clearBtn = document.getElementById('clear-photo-btn');
+        if (val) {
+          img.src = val;
+          box.classList.remove('hidden');
+          clearBtn.classList.remove('hidden');
+        } else {
+          img.src = '';
+          box.classList.add('hidden');
+          clearBtn.classList.add('hidden');
+        }
+      }
+
+      saveRecipeForm(e) {
+        e.preventDefault();
+        const editId = document.getElementById('edit-recipe-id').value;
+        const title = document.getElementById('rec-title').value.trim();
+        if (!title) return;
+
+        const ingredients = [];
+        document.querySelectorAll('#ingredient-rows > div').forEach(row => {
+          if (row.dataset.rowType === 'section') {
+            const secName = row.querySelector('.ing-section-name').value.trim();
+            if (secName) {
+              ingredients.push({ isSection: true, name: secName });
+            }
+            return;
+          }
+          const rawAmt = row.querySelector('.ing-amount').value.trim().replace(',', '.');
+          const unit = row.querySelector('.ing-unit').value.trim();
+          const name = row.querySelector('.ing-name').value.trim();
+          if (name) {
+            const parsed = rawAmt !== '' && !isNaN(Number(rawAmt)) ? Number(rawAmt) : null;
+            ingredients.push({ amount: parsed, unit, name });
+          }
+        });
+
+        const steps = [];
+        document.querySelectorAll('#step-rows > div').forEach(row => {
+          if (row.dataset.rowType === 'section') {
+            const secName = row.querySelector('.step-section-name').value.trim();
+            if (secName) {
+              steps.push({ isSection: true, text: secName });
+            }
+            return;
+          }
+          const ta = row.querySelector('.step-text');
+          const val = ta ? ta.value.trim() : '';
+          if (val) steps.push(val);
+        });
+
+        const recipeData = {
+          id: editId || ('rec-' + Date.now()),
+          title,
+          collectionId: document.getElementById('rec-col').value || (this.collections[0] && this.collections[0].id),
+          servings: Math.max(1, parseInt(document.getElementById('rec-servings').value, 10) || 4),
+          time: document.getElementById('rec-time').value.trim(),
+          image: document.getElementById('rec-image').value.trim(),
+          notes: document.getElementById('rec-notes').value.trim(),
+          ingredients,
+          steps,
+          favorite: false,
+          updatedAt: Date.now()
+        };
+
+        if (editId) {
+          const idx = this.recipes.findIndex(r => r.id === editId);
+          if (idx !== -1) {
+            recipeData.favorite = this.recipes[idx].favorite;
+            this.recipes[idx] = recipeData;
+          }
+          if (this.currentRecipe && this.currentRecipe.id === editId) {
+            this.currentRecipe = recipeData;
+            this.currentServings = recipeData.servings;
+            this.renderDetail();
+          }
+          this.toast('Rezept aktualisiert.');
+        } else {
+          this.recipes.unshift(recipeData);
+          this.toast('Rezept gespeichert.');
+        }
+
+        this.saveLocal(true);
+        this.closeRecipeModal();
+        this.render();
+      }
+
+      toggleImportPanel(type, forceOpen = null) {
+        if (type === 'link') {
+          const panel = document.getElementById('import-link-panel');
+          if (forceOpen === true) panel.classList.remove('hidden');
+          else panel.classList.toggle('hidden');
+          this.setupClearButtons(panel);
+        }
+      }
+
+      isLikelyEnglish(text) {
+        const sample = (text || '').toLowerCase();
+        const englishMarkers = [
+          /\b(the|and|with|into|until|preheat|oven|bake|stir|add|cook|minutes|tablespoon|teaspoon|tbsp|tsp|cup|cups|dough|topping|filling|flour|sugar|butter|salt|pepper|garlic|onion|chicken|salmon|cream)\b/g
+        ];
+        let hits = 0;
+        englishMarkers.forEach(rx => {
+          const m = sample.match(rx);
+          if (m) hits += m.length;
+        });
+        return hits >= 3;
+      }
+
+      translateUnitToGerman(unit) {
+        const u = (unit || '').trim().toLowerCase();
+        const map = {
+          tbsp: 'EL',
+          tablespoon: 'EL',
+          tablespoons: 'EL',
+          tsp: 'TL',
+          teaspoon: 'TL',
+          teaspoons: 'TL',
+          cup: 'Tasse',
+          cups: 'Tassen',
+          gram: 'g',
+          grams: 'g',
+          pinch: 'Prise',
+          pinches: 'Prisen',
+          clove: 'Zehe',
+          cloves: 'Zehen',
+          slice: 'Scheibe',
+          slices: 'Scheiben',
+          can: 'Dose',
+          cans: 'Dosen',
+          bunch: 'Bund'
+        };
+        return map[u] || unit;
+      }
+
+      async translateTextToGerman(text) {
+        if (!text || !text.trim()) return text;
+        const clean = text.trim();
+        try {
+          const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=de&dt=t&q=${encodeURIComponent(clean)}`;
+          const res = await fetch(url);
+          if (res.ok) {
+            const data = await res.json();
+            if (Array.isArray(data) && Array.isArray(data[0])) {
+              const translated = data[0].map(seg => (seg && seg[0]) ? seg[0] : '').join('');
+              if (translated.trim()) return translated.trim();
+            }
+          }
+        } catch (e) {
+          // Fallback auf lokales Wörterbuch
+        }
+
+        const quickDict = [
+          [/\bfor the dough\b/gi, 'Für den Teig'],
+          [/\bfor the crust\b/gi, 'Für den Boden'],
+          [/\bfor the topping\b/gi, 'Für den Belag'],
+          [/\bfor the filling\b/gi, 'Für die Füllung'],
+          [/\bfor the sauce\b/gi, 'Für die Sauce'],
+          [/\bdough\b/gi, 'Teig'],
+          [/\btopping\b/gi, 'Belag'],
+          [/\bfilling\b/gi, 'Füllung'],
+          [/\bpreheat the oven to\b/gi, 'Den Backofen vorheizen auf'],
+          [/\bdegrees celsius\b/gi, '°C'],
+          [/\bminutes\b/gi, 'Minuten'],
+          [/\bminute\b/gi, 'Minute'],
+          [/\bfinely diced\b/gi, 'fein gewürfelt'],
+          [/\bchopped\b/gi, 'gehackt'],
+          [/\bsalt\b/gi, 'Salz'],
+          [/\bpepper\b/gi, 'Pfeffer'],
+          [/\bsugar\b/gi, 'Zucker'],
+          [/\bflour\b/gi, 'Mehl'],
+          [/\bgarlic cloves?\b/gi, 'Knoblauchzehen'],
+          [/\bonion\b/gi, 'Zwiebel']
+        ];
+        let fallback = clean;
+        quickDict.forEach(([rx, rep]) => {
+          fallback = fallback.replace(rx, rep);
+        });
+        return fallback;
+      }
+
+      isSectionHeaderLine(line) {
+        const clean = line.replace(/:$/, '').trim();
+        if (!clean || clean.length > 55) return false;
+        if (/\d/.test(clean)) return false;
+        if (/^(for the|für den|für die|für das|teig|belag|füllung|boden|glasur|guss|sauce|soße|dressing|marinade|topping|filling|dough|crust|glaze|frosting|garnish|beilage|reis|salat)\b/i.test(clean)) {
+          return true;
+        }
+        if (line.endsWith(':') && clean.split(/\s+/).length <= 5) {
+          return true;
+        }
+        return false;
+      }
+
+      resolveImageUrl(rawImg, baseUrl = '') {
+        if (!rawImg) return '';
+        let candidate = '';
+        if (Array.isArray(rawImg)) {
+          const first = rawImg.find(item => typeof item === 'string' || (item && item.url));
+          candidate = typeof first === 'string' ? first : (first && first.url ? first.url : '');
+        } else if (typeof rawImg === 'object') {
+          candidate = rawImg.url || rawImg.contentUrl || '';
+        } else if (typeof rawImg === 'string') {
+          candidate = rawImg.trim();
+        }
+        if (!candidate) return '';
+        try {
+          return new URL(candidate, baseUrl || window.location.href).href;
+        } catch (e) {
+          return candidate;
+        }
+      }
+
+      applyRecipeImage(imgUrl) {
+        const resolved = this.resolveImageUrl(imgUrl);
+        if (!resolved) return;
+        const imgInput = document.getElementById('rec-image');
+        imgInput.value = resolved;
+        this.updatePhotoPreview();
+        this.setupClearButtons(document.getElementById('recipe-modal'));
+      }
+
+      async parseRecipeText(rawText) {
+        const rawLines = rawText.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+        if (!rawLines.length) return;
+
+        const cleanLines = [];
+        const foundUrls = [];
+
+        for (const line of rawLines) {
+          if (/^geteilt über\b/i.test(line) || /^speichern\.\s*planen\.\s*kochen\./i.test(line)) {
+            const urlMatch = line.match(/https?:\/\/\S+/i);
+            if (urlMatch) foundUrls.push(urlMatch[0]);
+            continue;
+          }
+          const webMatch = line.match(/^(?:webseite|quelle|url|link)\s*:\s*(https?:\/\/\S+)/i);
+          if (webMatch) {
+            foundUrls.push(webMatch[1]);
+            continue;
+          }
+          const timeMatch = line.match(/^(?:zeit|zubereitungszeit|dauer|prep time|cook time|total time|time)\s*:\s*(.+)$/i);
+          if (timeMatch) {
+            const rawTime = timeMatch[1].trim();
+            document.getElementById('rec-time').value = rawTime.replace(/\bminutes?\b/gi, 'Min.').replace(/\bhours?\b/gi, 'Std.');
+            continue;
+          }
+          const servMatch = line.match(/^(?:portionen|port\.|servings|yield|ergibt)\s*:\s*(\d+)/i);
+          if (servMatch) {
+            document.getElementById('rec-servings').value = servMatch[1];
+            continue;
+          }
+          if (/^https?:\/\/\S+$/i.test(line)) {
+            foundUrls.push(line);
+            continue;
+          }
+          cleanLines.push(line);
+        }
+
+        if (foundUrls.length) {
+          const notesEl = document.getElementById('rec-notes');
+          const existing = notesEl.value.trim();
+          const sourceNote = `Quelle: ${foundUrls[0]}`;
+          if (!existing.includes(foundUrls[0])) {
+            notesEl.value = existing ? `${existing}\n${sourceNote}` : sourceNote;
+          }
+        }
+
+        if (!cleanLines.length) return;
+
+        const shouldTranslate = this.isLikelyEnglish(cleanLines.join('\n'));
+
+        let startIdx = 0;
+        const firstLine = cleanLines[0];
+        const looksLikeIngredientOrStep =
+          /^\d+[.)]\s+/.test(firstLine) ||
+          this.isSectionHeaderLine(firstLine) ||
+          /^[-•*]?\s*(?:\d+(?:[.,/]\d+)?|\d+\s+\d+\/\d+)\s*(?:g|kg|ml|l|el|tl|tbsp|tsp|cup|cups|oz|lb|prise|prisen|stück|stk|bund|dose|dosen|becher|packung|pck)?\b/i.test(firstLine);
+
+        if (!looksLikeIngredientOrStep) {
+          let titleText = firstLine.slice(0, 120);
+          if (shouldTranslate) {
+            titleText = await this.translateTextToGerman(titleText);
+          }
+          document.getElementById('rec-title').value = titleText;
+          startIdx = 1;
+        }
+
+        const ingItems = [];
+        const stepItems = [];
+        let mode = 'auto';
+
+        const unitPattern = '(?:g|gr|gramm|grams?|kg|ml|l|el|tl|tbsp|tsp|tablespoons?|teaspoons?|cups?|oz|lbs?|prise|prisen|pinch|pinches|stück|stk|bund|bunch|dose|dosen|cans?|becher|packung|pck|scheiben?|slices?|zehen?|cloves?)';
+        const qtyPattern = '(?:\\d+\\s+\\d+\\/\\d+|\\d+(?:[.,\\/]\\d+)?|[½¼¾⅓⅔])';
+        const ingRegex = new RegExp(`^[-•*]?\\s*(${qtyPattern})(?:\\s*[-–]\\s*\\d+(?:[.,\\/]\\d+)?)?\\s*(${unitPattern})?\\b\\s*(.+)$`, 'i');
+
+        for (let i = startIdx; i < cleanLines.length; i++) {
+          const line = cleanLines[i];
+          const low = line.toLowerCase();
+          if (/^(zutaten|ingredients)\b/.test(low)) { mode = 'ing'; continue; }
+          if (/^(zubereitung|anleitung|schritte|instructions|directions|method|preparation)\b/.test(low)) { mode = 'step'; continue; }
+
+          const isNumberedStep = /^\d+[.)]\s+/.test(line);
+          const isIngredientMatch = ingRegex.test(line);
+          const isSection = !isNumberedStep && !isIngredientMatch && this.isSectionHeaderLine(line);
+
+          if (isSection) {
+            const secTitle = line.replace(/:$/, '').trim();
+            if (mode === 'step' || (mode === 'auto' && stepItems.length > 0)) {
+              stepItems.push({ isSection: true, text: secTitle });
+            } else {
+              ingItems.push({ isSection: true, name: secTitle });
+            }
+            continue;
+          }
+
+          if (mode === 'ing') {
+            ingItems.push({ isSection: false, raw: line.replace(/^[-•*]\s*/, '') });
+          } else if (mode === 'step') {
+            stepItems.push({ isSection: false, text: line.replace(/^\d+[.)]\s*/, '') });
+          } else {
+            if (isNumberedStep) {
+              stepItems.push({ isSection: false, text: line.replace(/^\d+[.)]\s*/, '') });
+            } else if (isIngredientMatch) {
+              ingItems.push({ isSection: false, raw: line.replace(/^[-•*]\s*/, '') });
+            } else {
+              stepItems.push({ isSection: false, text: line });
+            }
+          }
+        }
+
+        if (ingItems.length) {
+          const ingBox = document.getElementById('ingredient-rows');
+          ingBox.innerHTML = '';
+          for (const item of ingItems) {
+            if (item.isSection) {
+              const secTitle = shouldTranslate ? await this.translateTextToGerman(item.name) : item.name;
+              this.addIngredientSectionRow(secTitle);
+              continue;
+            }
+            const l = item.raw;
+            const m = l.match(ingRegex);
+            if (m && m[3]) {
+              let rawAmt = m[1].trim();
+              if (rawAmt === '½') rawAmt = '0.5';
+              else if (rawAmt === '¼') rawAmt = '0.25';
+              else if (rawAmt === '¾') rawAmt = '0.75';
+              else if (rawAmt === '⅓') rawAmt = '0.33';
+              else if (rawAmt === '⅔') rawAmt = '0.67';
+              else if (/^\d+\/\d+$/.test(rawAmt)) {
+                const [a, b] = rawAmt.split('/').map(Number);
+                if (b) rawAmt = String(Math.round((a / b) * 100) / 100);
+              }
+              const unitDe = shouldTranslate ? this.translateUnitToGerman((m[2] || '').trim()) : (m[2] || '').trim();
+              const nameDe = shouldTranslate ? await this.translateTextToGerman(m[3].trim()) : m[3].trim();
+              this.addIngredientRow(rawAmt, unitDe, nameDe);
+            } else {
+              const lineDe = shouldTranslate ? await this.translateTextToGerman(l) : l;
+              this.addIngredientRow('', '', lineDe);
+            }
+          }
+        }
+
+        if (stepItems.length) {
+          const stepBox = document.getElementById('step-rows');
+          stepBox.innerHTML = '';
+          for (const st of stepItems) {
+            const textDe = shouldTranslate ? await this.translateTextToGerman(st.text) : st.text;
+            if (st.isSection) {
+              this.addStepSectionRow(textDe);
+            } else {
+              this.addStepRow(textDe);
+            }
+          }
+        }
+
+        this.setupClearButtons(document.getElementById('recipe-modal'));
+      }
+
+      async extractRecipeFromHtml(html, sourceUrl) {
+        const doc = new DOMParser().parseFromString(html, 'text/html');
+        let foundJsonLd = false;
+
+        const ogImg = doc.querySelector('meta[property="og:image"]')?.content ||
+          doc.querySelector('meta[name="twitter:image"]')?.content ||
+          doc.querySelector('meta[property="og:image:secure_url"]')?.content || '';
+        if (ogImg) {
+          this.applyRecipeImage(this.resolveImageUrl(ogImg, sourceUrl));
+        }
+
+        const findRecipeObj = (node) => {
+          if (!node || typeof node !== 'object') return null;
+          if (Array.isArray(node)) {
+            for (const item of node) {
+              const found = findRecipeObj(item);
+              if (found) return found;
+            }
+            return null;
+          }
+          const t = node['@type'];
+          if (t === 'Recipe' || (Array.isArray(t) && t.includes('Recipe'))) {
+            return node;
+          }
+          if (node['@graph']) {
+            return findRecipeObj(node['@graph']);
+          }
+          return null;
+        };
+
+        const scripts = Array.from(doc.querySelectorAll('script[type="application/ld+json"]'));
+        for (const sc of scripts) {
+          if (foundJsonLd) break;
+          try {
+            const parsed = JSON.parse(sc.textContent);
+            const rec = findRecipeObj(parsed);
+            if (rec) {
+              foundJsonLd = true;
+              const combinedSample = [rec.name || '', ...(rec.recipeIngredient || []).slice(0, 4)].join(' ');
+              const shouldTranslate = this.isLikelyEnglish(combinedSample);
+
+              if (rec.name) {
+                const t = rec.name.trim();
+                document.getElementById('rec-title').value = shouldTranslate ? await this.translateTextToGerman(t) : t;
+              }
+              if (rec.recipeYield) {
+                const y = Array.isArray(rec.recipeYield) ? rec.recipeYield[0] : rec.recipeYield;
+                const num = parseInt(String(y), 10);
+                if (!isNaN(num)) document.getElementById('rec-servings').value = num;
+              }
+              const totalTime = rec.totalTime || rec.cookTime || rec.prepTime;
+              if (typeof totalTime === 'string' && totalTime.startsWith('PT')) {
+                const h = totalTime.match(/(\d+)H/i);
+                const m = totalTime.match(/(\d+)M/i);
+                const parts = [];
+                if (h) parts.push(`${h[1]} Std.`);
+                if (m) parts.push(`${m[1]} Min.`);
+                if (parts.length) document.getElementById('rec-time').value = parts.join(' ');
+              }
+              const resolvedJsonImg = this.resolveImageUrl(rec.image, sourceUrl);
+              if (resolvedJsonImg) {
+                this.applyRecipeImage(resolvedJsonImg);
+              }
+              if (Array.isArray(rec.recipeIngredient) && rec.recipeIngredient.length) {
+                const ingBox = document.getElementById('ingredient-rows');
+                ingBox.innerHTML = '';
+                for (const line of rec.recipeIngredient) {
+                  const cleanLine = String(line).replace(/\s+/g, ' ').trim();
+                  if (this.isSectionHeaderLine(cleanLine)) {
+                    const secTitle = shouldTranslate ? await this.translateTextToGerman(cleanLine.replace(/:$/, '')) : cleanLine.replace(/:$/, '');
+                    this.addIngredientSectionRow(secTitle);
+                    continue;
+                  }
+                  const m = cleanLine.match(/^(\d+(?:[.,/]\d+)?|\d+\s+\d+\/\d+|[½¼¾⅓⅔])\s*(g|gr|gram|grams|kg|ml|l|el|tl|tbsp|tsp|tablespoons?|teaspoons?|cups?|oz|lbs?|prise|prisen|pinch|pinches|stück|stk|bund|bunch|dose|dosen|cans?|becher|packung|pck|scheiben?|slices?|zehen?|cloves?)?\b\s*(.+)$/i);
+                  if (m) {
+                    const unitDe = shouldTranslate ? this.translateUnitToGerman(m[2] || '') : (m[2] || '');
+                    const nameDe = shouldTranslate ? await this.translateTextToGerman(m[3]) : m[3];
+                    this.addIngredientRow(m[1], unitDe, nameDe);
+                  } else {
+                    const lineDe = shouldTranslate ? await this.translateTextToGerman(cleanLine) : cleanLine;
+                    this.addIngredientRow('', '', lineDe);
+                  }
+                }
+              }
+              if (Array.isArray(rec.recipeInstructions) && rec.recipeInstructions.length) {
+                const stepBox = document.getElementById('step-rows');
+                stepBox.innerHTML = '';
+                const collected = [];
+                const flattenSteps = (arr) => {
+                  arr.forEach(st => {
+                    if (typeof st === 'string' && st.trim()) {
+                      collected.push({ isSection: false, text: st.trim() });
+                    } else if (st && typeof st === 'object') {
+                      if (st['@type'] === 'HowToSection' && Array.isArray(st.itemListElement)) {
+                        if (st.name) collected.push({ isSection: true, text: String(st.name).trim() });
+                        flattenSteps(st.itemListElement);
+                      } else if (Array.isArray(st.itemListElement)) {
+                        flattenSteps(st.itemListElement);
+                      } else if (st.text || st.name) {
+                        collected.push({ isSection: false, text: String(st.text || st.name).trim() });
+                      }
+                    }
+                  });
+                };
+                flattenSteps(rec.recipeInstructions);
+
+                for (const item of collected) {
+                  const textDe = shouldTranslate ? await this.translateTextToGerman(item.text) : item.text;
+                  if (item.isSection) {
+                    this.addStepSectionRow(textDe);
+                  } else {
+                    this.addStepRow(textDe);
+                  }
+                }
+              }
+              const notesEl = document.getElementById('rec-notes');
+              if (!notesEl.value.includes(sourceUrl)) {
+                notesEl.value = notesEl.value ? `${notesEl.value}\nQuelle: ${sourceUrl}` : `Quelle: ${sourceUrl}`;
+              }
+              this.setupClearButtons(document.getElementById('recipe-modal'));
+            }
+          } catch (err) {
+            // Nächstes Script prüfen
+          }
+        }
+
+        if (!document.getElementById('rec-image').value) {
+          const articleImg = doc.querySelector('article img[src], main img[src], img[src]');
+          if (articleImg && articleImg.getAttribute('src')) {
+            this.applyRecipeImage(this.resolveImageUrl(articleImg.getAttribute('src'), sourceUrl));
+          }
+        }
+
+        return { foundJsonLd, doc };
+      }
+
+      async fetchUrlWithFallbacks(url) {
+        const fetchWithTimeout = async (targetUrl, options = {}, timeoutMs = 8000) => {
+          const controller = new AbortController();
+          const timer = setTimeout(() => controller.abort(), timeoutMs);
+          try {
+            return await fetch(targetUrl, { ...options, signal: controller.signal });
+          } finally {
+            clearTimeout(timer);
+          }
+        };
+
+        const htmlProxies = [
+          async () => {
+            const r = await fetchWithTimeout(`https://api.allorigins.win/raw?url=${encodeURIComponent(url)}`);
+            if (!r.ok) throw new Error('allorigins raw failed');
+            return await r.text();
+          },
+          async () => {
+            const r = await fetchWithTimeout(`https://api.allorigins.win/get?url=${encodeURIComponent(url)}`);
+            if (!r.ok) throw new Error('allorigins get failed');
+            const d = await r.json();
+            if (!d || !d.contents) throw new Error('empty');
+            return d.contents;
+          },
+          async () => {
+            const r = await fetchWithTimeout(`https://corsproxy.io/?${encodeURIComponent(url)}`);
+            if (!r.ok) throw new Error('corsproxy failed');
+            return await r.text();
+          },
+          async () => {
+            const r = await fetchWithTimeout(`https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(url)}`);
+            if (!r.ok) throw new Error('codetabs failed');
+            return await r.text();
+          },
+          async () => {
+            const r = await fetchWithTimeout(`https://thingproxy.freeboard.io/fetch/${url}`);
+            if (!r.ok) throw new Error('thingproxy failed');
+            return await r.text();
+          }
+        ];
+
+        for (const attempt of htmlProxies) {
+          try {
+            const html = await attempt();
+            if (html && html.length > 150) {
+              return { kind: 'html', content: html };
+            }
+          } catch (e) {
+            // Nächsten Proxy versuchen
+          }
+        }
+
+        try {
+          const readerUrl = `https://r.jina.ai/http://${url.replace(/^https?:\/\//i, '')}`;
+          const r = await fetchWithTimeout(readerUrl, {
+            headers: { 'Accept': 'text/plain' }
+          }, 9000);
+          if (r.ok) {
+            const text = await r.text();
+            if (text && text.trim().length > 60) {
+              return { kind: 'text', content: text };
+            }
+          }
+        } catch (e) {
+          // Reader-Fallback fehlgeschlagen
+        }
+
+        throw new Error('Alle Abrufwege blockiert');
+      }
+
+      deriveTitleFromUrl(url) {
+        try {
+          const parsed = new URL(url);
+          if (/instagram\.com/i.test(parsed.hostname)) {
+            return 'Instagram-Rezept';
+          }
+          if (/pinterest\./i.test(parsed.hostname)) {
+            return 'Pinterest-Rezept';
+          }
+          const parts = parsed.pathname.split('/').filter(Boolean);
+          const slug = parts[parts.length - 1] || '';
+          const cleaned = slug
+            .replace(/[-_]+/g, ' ')
+            .replace(/\b(recipe|rezept|html|php|aspx)\b/gi, '')
+            .replace(/\s+/g, ' ')
+            .trim();
+          if (cleaned.length >= 3) {
+            return cleaned.replace(/\b\w/g, ch => ch.toUpperCase());
+          }
+          return parsed.hostname.replace(/^www\./i, '');
+        } catch (e) {
+          return '';
+        }
+      }
+
+      async runImport() {
+        const input = document.getElementById('import-input').value.trim();
+        const status = document.getElementById('import-status');
+        if (!input) return;
+        status.classList.remove('hidden');
+
+        if (input.includes('\n') || !/^https?:\/\/\S+$/i.test(input)) {
+          status.textContent = 'Analysiere & übersetze Rezepttext...';
+          await this.parseRecipeText(input);
+          status.textContent = 'Rezepttext, Abschnitte, Zutaten & Schritte übernommen!';
+          return;
+        }
+
+        status.textContent = 'Lese Rezeptseite über Proxy & Reader aus...';
+        try {
+          const fetched = await this.fetchUrlWithFallbacks(input);
+
+          if (fetched.kind === 'text') {
+            const mdImgMatch = fetched.content.match(/!\[[^\]]*\]\((https?:\/\/[^\s)]+)\)/i);
+            if (mdImgMatch && mdImgMatch[1]) {
+              this.applyRecipeImage(mdImgMatch[1]);
+            }
+            await this.parseRecipeText(`${fetched.content}\nWebseite: ${input}`);
+            status.textContent = 'Textauszug und Bild der Seite übernommen – bitte kurz prüfen.';
+            return;
+          }
+
+          const { foundJsonLd, doc } = await this.extractRecipeFromHtml(fetched.content, input);
+
+          if (foundJsonLd) {
+            status.textContent = 'Rezept und Bild vollständig übernommen!';
+          } else {
+            const ogDesc = doc.querySelector('meta[property="og:description"]')?.content ||
+              doc.querySelector('meta[name="description"]')?.content || '';
+            const ogImg = doc.querySelector('meta[property="og:image"]')?.content || '';
+            const title = doc.querySelector('meta[property="og:title"]')?.content || doc.title || '';
+
+            if (ogImg) {
+              this.applyRecipeImage(this.resolveImageUrl(ogImg, input));
+            }
+
+            if (ogDesc && ogDesc.trim().length > 40) {
+              await this.parseRecipeText(`${title}\n${ogDesc}\nWebseite: ${input}`);
+              status.textContent = 'Beitragstext und Bild übernommen – bitte kurz prüfen.';
+            } else {
+              const fallbackTitle = title.trim() || this.deriveTitleFromUrl(input);
+              if (fallbackTitle) {
+                const titleDe = this.isLikelyEnglish(fallbackTitle) ? await this.translateTextToGerman(fallbackTitle) : fallbackTitle;
+                document.getElementById('rec-title').value = titleDe;
+              }
+              const notesEl = document.getElementById('rec-notes');
+              if (!notesEl.value.includes(input)) {
+                notesEl.value = notesEl.value ? `${notesEl.value}\nQuelle: ${input}` : `Quelle: ${input}`;
+              }
+              status.textContent = 'Link-Infos übernommen (Instagram/Pinterest geben Rezepttext oft erst nach dem Kopieren frei – füge den Text gern einfach hier ein).';
+            }
+            this.setupClearButtons(document.getElementById('recipe-modal'));
+          }
+        } catch (err) {
+          const notesEl = document.getElementById('rec-notes');
+          if (!notesEl.value.includes(input)) {
+            notesEl.value = notesEl.value ? `${notesEl.value}\nQuelle: ${input}` : `Quelle: ${input}`;
+          }
+          if (!document.getElementById('rec-title').value) {
+            const derived = this.deriveTitleFromUrl(input);
+            if (derived) document.getElementById('rec-title').value = derived;
+          }
+          this.setupClearButtons(document.getElementById('recipe-modal'));
+          status.textContent = 'Quelle als Notiz eingetragen. Falls die Seite den Abruf sperrt, kopiere den Rezepttext einfach hier hinein.';
+        }
+      }
+
+      async handleOcrImage(e) {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const status = document.getElementById('ocr-status');
+        status.classList.remove('hidden');
+        status.textContent = 'Texterkennung wird vorbereitet...';
+
+        try {
+          if (!window.Tesseract) {
+            await new Promise((resolve, reject) => {
+              const s = document.createElement('script');
+              s.src = 'https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js';
+              s.onload = resolve;
+              s.onerror = reject;
+              document.head.appendChild(s);
+            });
+          }
+          status.textContent = 'Lese Text aus Foto aus...';
+          const result = await window.Tesseract.recognize(file, 'deu+eng');
+          const text = result && result.data && result.data.text ? result.data.text.trim() : '';
+          if (text) {
+            await this.parseRecipeText(text);
+            status.textContent = 'Text aus Bild übernommen – bitte kurz prüfen.';
+          } else {
+            status.textContent = 'Auf dem Bild wurde kein lesbarer Text erkannt.';
+          }
+        } catch (err) {
+          status.textContent = 'Texterkennung gerade nicht verfügbar.';
+        }
+      }
+
+      openCollectionModal(colToEdit = null) {
+        const delBtn = document.getElementById('delete-col-btn');
+        if (colToEdit) {
+          document.getElementById('col-modal-heading').textContent = 'Sammlung bearbeiten';
+          document.getElementById('edit-col-id').value = colToEdit.id;
+          document.getElementById('col-name').value = colToEdit.name || '';
+          document.getElementById('col-icon').value = colToEdit.icon || 'fa-utensils';
+          document.getElementById('col-image').value = colToEdit.image || '';
+          delBtn.classList.toggle('hidden', this.collections.length <= 1);
+        } else {
+          document.getElementById('col-modal-heading').textContent = 'Neue Sammlung';
+          document.getElementById('edit-col-id').value = '';
+          document.getElementById('col-name').value = '';
+          document.getElementById('col-icon').value = 'fa-utensils';
+          document.getElementById('col-image').value = '';
+          delBtn.classList.add('hidden');
+        }
+        this.setupClearButtons(document.getElementById('collection-modal'));
+        document.getElementById('collection-modal').classList.remove('hidden');
+      }
+
+      closeCollectionModal() {
+        document.getElementById('collection-modal').classList.add('hidden');
+      }
+
+      editActiveCollection() {
+        if (!this.activeCollectionId) return;
+        const col = this.collections.find(c => c.id === this.activeCollectionId);
+        if (col) this.openCollectionModal(col);
+      }
+
+      async handleCollectionPhotoUpload(e) {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        try {
+          const dataUrl = await this.compressImageFile(file);
+          document.getElementById('col-image').value = dataUrl;
+          this.setupClearButtons(document.getElementById('collection-modal'));
+        } catch (err) {
+          this.toast('Foto konnte nicht geladen werden.');
+        }
+      }
+
+      saveCollectionForm(e) {
+        e.preventDefault();
+        const editId = document.getElementById('edit-col-id').value;
+        const name = document.getElementById('col-name').value.trim();
+        if (!name) return;
+
+        const data = {
+          id: editId || ('col-' + Date.now()),
+          name,
+          icon: document.getElementById('col-icon').value || 'fa-utensils',
+          image: document.getElementById('col-image').value.trim()
+        };
+
+        if (editId) {
+          const idx = this.collections.findIndex(c => c.id === editId);
+          if (idx !== -1) this.collections[idx] = data;
+          this.toast('Sammlung aktualisiert.');
+        } else {
+          this.collections.push(data);
+          this.toast('Sammlung erstellt.');
+        }
+
+        this.saveLocal(true);
+        this.closeCollectionModal();
+        this.render();
+      }
+
+      deleteEditingCollection() {
+        const editId = document.getElementById('edit-col-id').value;
+        if (!editId || this.collections.length <= 1) return;
+        const col = this.collections.find(c => c.id === editId);
+        const fallback = this.collections.find(c => c.id !== editId);
+        this.openConfirm(
+          'Sammlung löschen',
+          `Möchtest du „${col ? col.name : 'Sammlung'}“ löschen? Enthaltene Rezepte werden nach „${fallback.name}“ verschoben.`,
+          () => {
+            this.recipes.forEach(r => {
+              if (r.collectionId === editId) r.collectionId = fallback.id;
+            });
+            this.collections = this.collections.filter(c => c.id !== editId);
+            if (this.activeCollectionId === editId) this.activeCollectionId = null;
+            this.saveLocal(true);
+            this.closeCollectionModal();
+            this.render();
+            this.toast('Sammlung gelöscht.');
+          }
+        );
+      }
+
+      openConfirm(title, text, onOk) {
+        document.getElementById('confirm-title').textContent = title;
+        document.getElementById('confirm-text').textContent = text;
+        this.confirmCallback = onOk;
+        document.getElementById('confirm-ok-btn').onclick = () => {
+          const cb = this.confirmCallback;
+          this.closeConfirm();
+          if (cb) cb();
+        };
+        document.getElementById('confirm-modal').classList.remove('hidden');
+      }
+
+      closeConfirm() {
+        document.getElementById('confirm-modal').classList.add('hidden');
+        this.confirmCallback = null;
+      }
+    }
+
+    const cookbookApp = new DigitalesKochbuch();
+  </script>
+</body>
+</html>

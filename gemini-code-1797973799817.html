@@ -1,0 +1,970 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Unser&nbsp;Kochbuch">
+  <meta name="application-name" content="Unser&nbsp;Kochbuch">
+  <meta name="theme-color" content="#047857">
+  <link id="favicon-svg" rel="icon" type="image/png" href="">
+  <link id="apple-touch-icon" rel="apple-touch-icon" sizes="180x180" href="">
+  <link id="app-manifest" rel="manifest" href="">
+  <title>Unser Kochbuch – Sammlung unserer Lieblingsrezepte</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Lora:ital,wght@0,600;0,700;1,500&amp;display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #F8F6F1;
+      color: #1C231F;
+    }
+    .font-serif-editorial {
+      font-family: 'Lora', Georgia, serif;
+    }
+    .animate-fade-in {
+      animation: fadeIn 0.22s ease-out forwards;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .swipe-transition {
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.24s ease-out;
+    }
+    .clearable-wrap {
+      position: relative;
+      display: block;
+      width: 100%;
+    }
+    .clearable-wrap > input,
+    .clearable-wrap > textarea {
+      width: 100%;
+      padding-right: 1.85rem;
+    }
+    #search-input {
+      padding-left: 2.35rem;
+      padding-right: 2.1rem;
+    }
+    .clear-field-btn {
+      position: absolute;
+      right: 0.4rem;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 1.25rem;
+      height: 1.25rem;
+      border-radius: 9999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #78716c;
+      background: rgba(248, 246, 241, 0.92);
+      font-size: 0.7rem;
+      cursor: pointer;
+    }
+    .clearable-wrap.is-textarea > .clear-field-btn {
+      top: 0.55rem;
+      transform: none;
+    }
+    .clear-field-btn.hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col pb-24">
+
+  <!-- Obere Kopfleiste -->
+  <header class="sticky top-0 z-30 bg-[#F8F6F1]/95 backdrop-blur-md border-b border-stone-200/90">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <button type="button" onclick="cookbookApp.goHome()" class="flex items-center gap-3 text-left min-w-0 group">
+        <div class="w-10 h-10 rounded-xl bg-emerald-700 text-white flex items-center justify-center shrink-0 overflow-hidden">
+          <svg viewBox="0 0 100 100" class="w-full h-full" aria-hidden="true">
+            <rect width="100" height="100" rx="22" fill="#047857"></rect>
+            <path d="M50 32c-7-5-17-7-28-7v44c11 0 21 2 28 7 7-5 17-7 28-7V25c-11 0-21 2-28 7z" fill="#ffffff"></path>
+            <path d="M50 32v44" stroke="#a7f3d0" stroke-width="3"></path>
+            <path d="M30 41h12M30 49h12M30 57h9M58 41h12M58 49h12M58 57h9" stroke="#047857" stroke-width="3.2" stroke-linecap="round"></path>
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <h1 class="font-serif-editorial font-bold text-base sm:text-lg text-[#1C231F] leading-tight truncate">
+            Unser Kochbuch
+          </h1>
+          <p class="text-[11px] sm:text-xs text-stone-500 truncate">
+            Sammlung unserer Lieblingsrezepte
+          </p>
+        </div>
+      </button>
+
+      <div class="relative">
+        <button type="button" id="menu-btn" onclick="cookbookApp.toggleMenu(event)" class="px-3.5 py-2 rounded-xl bg-stone-200/75 hover:bg-stone-200 text-stone-800 text-xs sm:text-sm font-semibold flex items-center gap-2 transition">
+          <span id="sync-dot" class="w-2 h-2 rounded-full bg-emerald-600"></span>
+          <span>Menü</span>
+          <i class="fa-solid fa-chevron-down text-[10px] text-stone-500"></i>
+        </button>
+
+        <div id="menu-dropdown" class="absolute right-0 mt-2 w-56 rounded-2xl bg-white shadow-xl border border-stone-200 py-2 z-50 animate-fade-in hidden">
+          <button type="button" onclick="cookbookApp.syncNow(true)" class="w-full px-4 py-2.5 text-left text-sm text-stone-800 hover:bg-[#EDF4EF] flex items-center justify-between transition">
+            <span class="flex items-center gap-2.5 font-medium">
+              <i class="fa-solid fa-arrows-rotate text-emerald-700 w-4"></i>
+              Sync
+            </span>
+            <span id="sync-badge" class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">Aktiv</span>
+          </button>
+          <button type="button" onclick="cookbookApp.refreshApp()" class="w-full px-4 py-2.5 text-left text-sm text-stone-800 hover:bg-[#EDF4EF] flex items-center gap-2.5 font-medium transition">
+            <i class="fa-solid fa-rotate text-emerald-700 w-4"></i>
+            App aktualisieren
+          </button>
+          <button type="button" onclick="cookbookApp.downloadHtml()" class="w-full px-4 py-2.5 text-left text-sm text-stone-800 hover:bg-[#EDF4EF] flex items-center gap-2.5 font-medium transition">
+            <i class="fa-solid fa-file-arrow-down text-emerald-700 w-4"></i>
+            App speichern
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hauptbereich -->
+  <main class="flex-1 w-full max-w-4xl mx-auto px-4 sm:px-6 pt-6 space-y-6">
+    <div class="relative">
+      <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-stone-400 text-sm z-10 pointer-events-none"></i>
+      <input type="text" id="search-input" oninput="cookbookApp.setSearch(this.value)" placeholder="Rezept oder Zutaten suchen (z. B. Pilze + Sahne)..." class="w-full py-3 rounded-2xl bg-white border border-stone-200/90 focus:outline-none focus:ring-2 focus:ring-emerald-600/25 text-sm text-[#1C231F] placeholder:text-stone-400">
+      <button type="button" id="clear-search" onclick="cookbookApp.clearSearch()" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-stone-400 hover:text-stone-700 p-1 z-10">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+
+    <!-- Startseite -->
+    <section id="home-section" class="space-y-5 animate-fade-in">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="font-serif-editorial text-xl sm:text-2xl font-bold text-[#1C231F]">Unsere Sammlungen</h2>
+          <p class="text-xs sm:text-sm text-stone-500 mt-0.5">Wähle eine Sammlung oder lege ein neues Rezept an</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="cookbookApp.openRecipeModal()" class="px-3.5 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition">
+            <i class="fa-solid fa-plus text-xs"></i>
+            <span>Neues Rezept</span>
+          </button>
+          <button type="button" onclick="cookbookApp.openCollectionModal()" class="px-3.5 py-2 rounded-xl bg-[#EDF4EF] hover:bg-[#DFECE3] text-emerald-900 border border-emerald-900/10 text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition">
+            <i class="fa-solid fa-folder-plus text-emerald-700"></i>
+            <span>Neue Sammlung</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="collections-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5"></div>
+    </section>
+
+    <!-- Rezeptliste -->
+    <section id="list-section" class="hidden space-y-4 animate-fade-in">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <button type="button" onclick="cookbookApp.goHome()" class="w-10 h-10 rounded-xl bg-white border border-stone-200 hover:bg-stone-100 flex items-center justify-center text-stone-700 shrink-0 transition">
+            <i class="fa-solid fa-arrow-left"></i>
+          </button>
+          <div class="min-w-0">
+            <h2 id="list-title" class="font-serif-editorial text-xl sm:text-2xl font-bold text-[#1C231F] truncate">Rezepte</h2>
+            <p id="list-subtitle" class="text-xs text-stone-500"></p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" id="edit-col-btn" onclick="cookbookApp.editActiveCollection()" class="hidden px-3 py-2 rounded-xl bg-white border border-stone-200 hover:bg-stone-100 text-stone-700 text-xs font-semibold flex items-center gap-1.5 transition">
+            <i class="fa-solid fa-pen text-[11px]"></i>
+            <span>Sammlung</span>
+          </button>
+          <button type="button" onclick="cookbookApp.openRecipeModal()" class="px-3.5 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition">
+            <i class="fa-solid fa-plus text-xs"></i>
+            <span>Neues Rezept</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="recipes-list" class="space-y-3"></div>
+    </section>
+  </main>
+
+  <!-- Untere Navigationsleiste -->
+  <nav class="fixed bottom-0 inset-x-0 z-30 bg-[#EDF4EF]/95 backdrop-blur-md border-t border-emerald-950/10">
+    <div class="max-w-lg mx-auto px-4 h-16 grid grid-cols-3 items-center">
+      <button type="button" id="nav-home" onclick="cookbookApp.goHome()" class="h-12 flex flex-col items-center justify-center gap-1 rounded-xl bg-emerald-700/10 text-emerald-800 font-semibold transition">
+        <i class="fa-solid fa-house text-xl leading-none"></i>
+        <span class="text-[11px] leading-none">Home</span>
+      </button>
+      <button type="button" onclick="cookbookApp.openRecipeModal()" class="h-12 flex flex-col items-center justify-center gap-1 rounded-xl text-emerald-800 hover:bg-emerald-900/5 font-semibold transition">
+        <i class="fa-solid fa-plus text-2xl leading-none"></i>
+        <span class="text-[11px] leading-none">Hinzufügen</span>
+      </button>
+      <button type="button" id="nav-fav" onclick="cookbookApp.showFavorites()" class="h-12 flex flex-col items-center justify-center gap-1 rounded-xl text-emerald-800/75 hover:text-emerald-800 font-semibold transition">
+        <i class="fa-solid fa-heart text-xl leading-none"></i>
+        <span class="text-[11px] leading-none">Favoriten</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Rezept-Leseansicht -->
+  <div id="detail-modal" onclick="if (event.target === this) cookbookApp.closeDetail()" class="hidden fixed inset-0 z-40 bg-black/50 backdrop-blur-xs overflow-y-auto p-0 sm:p-6">
+    <div class="max-w-3xl mx-auto bg-white sm:rounded-3xl shadow-2xl overflow-hidden min-h-screen sm:min-h-0 animate-fade-in">
+      <div class="sticky top-0 z-10 bg-white/95 backdrop-blur-md border-b border-stone-100 px-4 sm:px-6 py-3 flex items-center justify-between gap-2">
+        <button type="button" onclick="cookbookApp.closeDetail()" class="px-3 py-2 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-800 text-xs sm:text-sm font-semibold flex items-center gap-2 transition">
+          <i class="fa-solid fa-arrow-left"></i>
+          <span>Zurück</span>
+        </button>
+
+        <div class="flex items-center gap-1.5 sm:gap-2">
+          <button type="button" onclick="cookbookApp.openCookMode()" class="px-3 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition">
+            <i class="fa-solid fa-fire-burner"></i>
+            <span>Kochmodus</span>
+          </button>
+          <button type="button" onclick="cookbookApp.editCurrentRecipe()" title="Rezept bearbeiten" class="w-9 h-9 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700 flex items-center justify-center transition">
+            <i class="fa-solid fa-pen text-sm"></i>
+          </button>
+          <button type="button" onclick="cookbookApp.askDeleteCurrentRecipe()" title="Rezept löschen" class="w-9 h-9 rounded-xl bg-stone-100 hover:bg-rose-50 text-stone-700 hover:text-rose-600 flex items-center justify-center transition">
+            <i class="fa-solid fa-trash text-sm"></i>
+          </button>
+          <button type="button" id="detail-fav-btn" onclick="cookbookApp.toggleDetailFav()" title="Favorit" class="w-9 h-9 rounded-xl bg-stone-100 hover:bg-rose-50 flex items-center justify-center transition">
+            <i id="detail-fav-icon" class="fa-regular fa-heart text-base"></i>
+          </button>
+        </div>
+      </div>
+
+      <div id="detail-img-box" class="h-56 sm:h-72 bg-[#EDF4EF] overflow-hidden">
+        <img id="detail-img" src="" alt="" class="w-full h-full object-cover">
+      </div>
+
+      <div class="p-6 sm:p-8 space-y-6">
+        <div class="space-y-1">
+          <span id="detail-col-badge" class="inline-block text-[11px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-full bg-[#EDF4EF] text-emerald-800"></span>
+          <h2 id="detail-title" class="font-serif-editorial text-2xl sm:text-3xl font-bold text-[#1C231F]"></h2>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="bg-[#F8F6F1] border border-stone-200/80 rounded-2xl p-3.5 flex items-center justify-between">
+            <span class="text-xs font-bold uppercase tracking-wider text-stone-500">Portionen</span>
+            <div class="flex items-center gap-2 bg-white border border-stone-200 rounded-xl px-2 py-1">
+              <button type="button" onclick="cookbookApp.stepServings(-1)" class="w-7 h-7 rounded-lg hover:bg-stone-100 font-bold">−</button>
+              <span id="detail-servings" class="min-w-[1.5rem] text-center font-bold text-sm">4</span>
+              <button type="button" onclick="cookbookApp.stepServings(1)" class="w-7 h-7 rounded-lg hover:bg-stone-100 font-bold">+</button>
+            </div>
+          </div>
+          <div class="bg-[#F8F6F1] border border-stone-200/80 rounded-2xl p-3.5 flex items-center justify-between">
+            <span class="text-xs font-bold uppercase tracking-wider text-stone-500">Zubereitungszeit</span>
+            <span id="detail-time" class="font-bold text-sm bg-white border border-stone-200 rounded-xl px-3 py-1.5"></span>
+          </div>
+          <div id="detail-notes-box" class="hidden sm:col-span-2 bg-[#F8F6F1] border border-stone-200/80 rounded-2xl p-4 space-y-1">
+            <span class="text-xs font-bold uppercase tracking-wider text-stone-500">Anmerkungen</span>
+            <p id="detail-notes" class="text-sm text-[#1C231F] whitespace-pre-line break-all"></p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+          <div class="md:col-span-5 bg-[#F8F6F1]/70 rounded-2xl p-5 border border-stone-200/60 self-start">
+            <h3 class="font-serif-editorial text-lg font-bold mb-3 pb-2 border-b border-stone-200">Zutaten</h3>
+            <ul id="detail-ingredients" class="space-y-2 text-sm"></ul>
+          </div>
+          <div class="md:col-span-7 space-y-3">
+            <h3 class="font-serif-editorial text-lg font-bold pb-2 border-b border-stone-200">Zubereitung</h3>
+            <ol id="detail-steps" class="space-y-3.5 text-sm sm:text-base leading-relaxed"></ol>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Kochmodus Vollbild -->
+  <div id="cook-modal" class="hidden fixed inset-0 z-50 bg-[#1C231F] text-white flex flex-col">
+    <div class="px-4 sm:px-6 py-4 border-b border-white/10 flex items-center justify-between gap-3">
+      <div class="min-w-0">
+        <span class="text-[11px] uppercase tracking-wider text-emerald-400 font-bold">Kochmodus</span>
+        <h3 id="cook-title" class="font-serif-editorial text-lg sm:text-xl font-bold truncate"></h3>
+      </div>
+      <button type="button" onclick="cookbookApp.closeCookMode()" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs sm:text-sm font-semibold flex items-center gap-1.5 shrink-0">
+        <i class="fa-solid fa-xmark"></i>
+        <span>Beenden</span>
+      </button>
+    </div>
+    <div class="flex-1 overflow-y-auto p-5 sm:p-8 max-w-3xl w-full mx-auto space-y-6">
+      <div class="bg-white/5 rounded-2xl p-4 sm:p-5 border border-white/10">
+        <h4 class="text-xs font-bold uppercase tracking-wider text-emerald-300 mb-3">Zutaten</h4>
+        <ul id="cook-ingredients" class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm sm:text-base"></ul>
+      </div>
+      <div class="bg-white/10 rounded-3xl p-6 sm:p-8 border border-white/15 space-y-4">
+        <div class="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-emerald-300">
+          <span id="cook-step-counter">Schritt 1 von 1</span>
+          <span id="cook-step-section" class="hidden px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-200"></span>
+        </div>
+        <p id="cook-step-text" class="text-xl sm:text-2xl leading-relaxed font-medium"></p>
+      </div>
+    </div>
+    <div class="p-4 sm:p-5 border-t border-white/10 bg-[#161C18]">
+      <div class="max-w-3xl mx-auto flex items-center justify-between gap-3">
+        <button type="button" id="cook-prev-btn" onclick="cookbookApp.stepCook(-1)" class="px-5 py-3 rounded-2xl bg-white/10 hover:bg-white/20 disabled:opacity-35 text-sm font-semibold flex items-center gap-2">
+          <i class="fa-solid fa-arrow-left"></i>
+          <span>Zurück</span>
+        </button>
+        <button type="button" id="cook-next-btn" onclick="cookbookApp.stepCook(1)" class="px-6 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-sm font-semibold flex items-center gap-2">
+          <span>Nächster Schritt</span>
+          <i class="fa-solid fa-arrow-right"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Rezept anlegen / bearbeiten Modal -->
+  <div id="recipe-modal" onclick="if (event.target === this) cookbookApp.closeRecipeModal()" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-xs overflow-y-auto p-3 sm:p-6">
+    <div id="recipe-modal-card" class="bg-white rounded-3xl max-w-2xl w-full mx-auto p-5 sm:p-7 space-y-5 shadow-2xl animate-fade-in my-4 swipe-transition">
+      <div id="recipe-modal-header" class="flex flex-col gap-2 border-b border-stone-100 pb-3 touch-none">
+        <div class="w-10 h-1.5 rounded-full bg-stone-300 mx-auto"></div>
+        <div class="flex items-center justify-between">
+          <h3 id="recipe-modal-heading" class="font-serif-editorial text-xl font-bold text-[#1C231F]">Neues Rezept anlegen</h3>
+          <button type="button" onclick="cookbookApp.closeRecipeModal()" class="text-stone-400 hover:text-stone-700 p-1.5">
+            <i class="fa-solid fa-xmark text-lg"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Import-Helfer -->
+      <div class="bg-[#EDF4EF]/75 border border-emerald-900/10 rounded-2xl p-3.5 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="text-xs font-bold uppercase tracking-wider text-emerald-900">Schnell übernehmen</span>
+          <div class="flex flex-wrap gap-1.5">
+            <label class="cursor-pointer px-3 py-1.5 rounded-xl bg-white hover:bg-emerald-50 text-emerald-900 border border-emerald-900/15 text-xs font-semibold flex items-center gap-1.5 transition">
+              <i class="fa-solid fa-camera text-emerald-700"></i>
+              <span>Aus Foto / Bild auslesen</span>
+              <input type="file" id="ocr-file-input" accept="image/*" class="hidden" onchange="cookbookApp.handleOcrImage(event)">
+            </label>
+            <button type="button" onclick="cookbookApp.toggleImportPanel('link')" class="px-3 py-1.5 rounded-xl bg-white hover:bg-emerald-50 text-emerald-900 border border-emerald-900/15 text-xs font-semibold flex items-center gap-1.5 transition">
+              <i class="fa-solid fa-link text-emerald-700"></i>
+              <span>Aus Link / Text</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="import-link-panel" class="hidden space-y-2 pt-1">
+          <div class="flex flex-col sm:flex-row gap-2">
+            <textarea id="import-input" rows="2" placeholder="Rezept-Link oder Rezepttext einfügen..." class="flex-1 px-3 py-2 rounded-xl bg-white border border-stone-200 text-xs sm:text-sm"></textarea>
+            <button type="button" onclick="cookbookApp.runImport()" class="px-3.5 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold shrink-0">
+              Übernehmen
+            </button>
+          </div>
+          <p id="import-status" class="hidden text-xs text-emerald-900"></p>
+        </div>
+        <p id="ocr-status" class="hidden text-xs text-emerald-900"></p>
+      </div>
+
+      <form onsubmit="cookbookApp.saveRecipeForm(event)" class="space-y-4">
+        <input type="hidden" id="edit-recipe-id" value="">
+
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-stone-500 mb-1">Rezepttitel *</label>
+          <input type="text" id="rec-title" required placeholder="z. B. Cremige Pilzpfanne" class="w-full px-3.5 py-2.5 rounded-xl bg-[#F8F6F1] border border-stone-200 text-sm">
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-stone-500 mb-1">Sammlung</label>
+            <select id="rec-col" class="w-full px-3 py-2.5 rounded-xl bg-[#F8F6F1] border border-stone-200 text-sm"></select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-stone-500 mb-1">Portionen</label>
+            <input type="number" id="rec-servings" min="1" max="30" value="4" class="w-full px-3 py-2.5 rounded-xl bg-[#F8F6F1] border border-stone-200 text-sm">
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-stone-500 mb-1">Zubereitungszeit</label>
+            <input type="text" id="rec-time" placeholder="z. B. 25 Min." class="w-full px-3 py-2.5 rounded-xl bg-[#F8F6F1] border border-stone-200 text-sm">
+          </div>
+        </div>
+
+        <!-- Rezeptbild -->
+        <div class="space-y-1.5">
+          <label class="block text-xs font-bold uppercase tracking-wider text-stone-500">Rezeptfoto</label>
+          <div class="flex flex-wrap items-center gap-2">
+            <label class="cursor-pointer px-3.5 py-2 rounded-xl bg-[#F8F6F1] hover:bg-stone-200/70 border border-stone-200 text-xs font-semibold text-stone-700 flex items-center gap-2 transition">
+              <i class="fa-solid fa-image text-emerald-700"></i>
+              <span>Foto auswählen</span>
+              <input type="file" accept="image/*" class="hidden" onchange="cookbookApp.handleRecipePhotoUpload(event)">
+            </label>
+            <div class="flex-1 min-w-[180px]">
+              <input type="text" id="rec-image" placeholder="oder Bild-URL einfügen..." oninput="cookbookApp.updatePhotoPreview()" class="w-full px-3 py-2 rounded-xl bg-[#F8F6F1] border border-stone-200 text-xs">
+            </div>
+            <button type="button" id="clear-photo-btn" onclick="cookbookApp.clearRecipePhoto()" class="hidden px-2.5 py-2 rounded-xl bg-rose-50 text-rose-600 text-xs font-semibold">Entfernen</button>
+          </div>
+          <div id="rec-photo-preview-box" class="hidden pt-1">
+            <img id="rec-photo-preview" src="" alt="Vorschau" class="h-28 w-full object-cover rounded-2xl border border-stone-200">
+          </div>
+        </div>
+
+        <!-- Zutaten -->
+        <div class="space-y-2">
+          <label class="block text-xs font-bold uppercase tracking-wider text-stone-500">Zutaten</label>
+          <div id="ingredient-rows" class="space-y-2"></div>
+          <div class="flex flex-wrap items-center gap-2 pt-1">
+            <button type="button" onclick="cookbookApp.addIngredientRow()" class="px-3 py-1.5 rounded-xl bg-[#EDF4EF] hover:bg-[#DFECE3] text-emerald-900 border border-emerald-900/10 text-xs font-semibold flex items-center gap-1.5 transition">
+              <i class="fa-solid fa-plus text-[11px]"></i>
+              <span>Zutat hinzufügen</span>
+            </button>
+            <button type="button" onclick="cookbookApp.addIngredientSectionRow()" class="px-3 py-1.5 rounded-xl bg-[#F8F6F1] hover:bg-stone-200/70 text-stone-700 border border-stone-200 text-xs font-semibold flex items-center gap-1.5 transition">
+              <i class="fa-solid fa-layer-group text-emerald-700 text-[11px]"></i>
+              <span>Abschnitt hinzufügen</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Zubereitung -->
+        <div class="space-y-2">
+          <label class="block text-xs font-bold uppercase tracking-wider text-stone-500">Zubereitungsschritte</label>
+          <div id="step-rows" class="space-y-2"></div>
+          <div class="flex flex-wrap items-center gap-2 pt-1">
+            <button type="button" onclick="cookbookApp.addStepRow()" class="px-3 py-1.5 rounded-xl bg-[#EDF4EF] hover:bg-[#DFECE3] text-emerald-900 border border-emerald-900/10 text-xs font-semibold flex items-center gap-1.5 transition">
+              <i class="fa-solid fa-plus text-[11px]"></i>
+              <span>Schritt hinzufügen</span>
+            </button>
+            <button type="button" onclick="cookbookApp.addStepSectionRow()" class="px-3 py-1.5 rounded-xl bg-[#F8F6F1] hover:bg-stone-200/70 text-stone-700 border border-stone-200 text-xs font-semibold flex items-center gap-1.5 transition">
+              <i class="fa-solid fa-layer-group text-emerald-700 text-[11px]"></i>
+              <span>Abschnitt hinzufügen</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Anmerkungen -->
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-stone-500 mb-1">Anmerkungen</label>
+          <textarea id="rec-notes" rows="2" placeholder="Nur echte Hinweise oder der Beitragslink..." class="w-full px-3.5 py-2 rounded-xl bg-[#F8F6F1] border border-stone-200 text-sm"></textarea>
+        </div>
+
+        <div class="flex justify-end gap-2 pt-2 border-t border-stone-100">
+          <button type="button" onclick="cookbookApp.closeRecipeModal()" class="px-4 py-2.5 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700 text-xs sm:text-sm font-semibold">Abbrechen</button>
+          <button type="submit" class="px-5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs sm:text-sm font-semibold">Speichern</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Sammlung Modal -->
+  <div id="collection-modal" onclick="if (event.target === this) cookbookApp.closeCollectionModal()" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 space-y-4 shadow-2xl animate-fade-in">
+      <div class="flex items-center justify-between border-b border-stone-100 pb-3">
+        <h3 id="col-modal-heading" class="font-serif-editorial text-xl font-bold text-[#1C231F]">Neue Sammlung</h3>
+        <button type="button" onclick="cookbookApp.closeCollectionModal()" class="text-stone-400 hover:text-stone-700 p-1">
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+      </div>
+      <form onsubmit="cookbookApp.saveCollectionForm(event)" class="space-y-3.5">
+        <input type="hidden" id="edit-col-id" value="">
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-stone-500 mb-1">Name der Sammlung *</label>
+          <input type="text" id="col-name" required placeholder="z. B. Pasta, Backen" class="w-full px-3.5 py-2.5 rounded-xl bg-[#F8F6F1] border border-stone-200 text-sm">
+        </div>
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-stone-500 mb-1">Symbol</label>
+          <select id="col-icon" class="w-full px-3.5 py-2.5 rounded-xl bg-[#F8F6F1] border border-stone-200 text-sm">
+            <option value="fa-utensils">Besteck</option>
+            <option value="fa-cake-candles">Kuchen</option>
+            <option value="fa-bowl-food">Schüssel</option>
+            <option value="fa-leaf">Blatt</option>
+            <option value="fa-mug-hot">Tasse</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-stone-500 mb-1">Titelbild</label>
+          <div class="flex items-center gap-2">
+            <label class="cursor-pointer px-3 py-2 rounded-xl bg-[#F8F6F1] hover:bg-stone-200/70 border border-stone-200 text-xs font-semibold text-stone-700 flex items-center gap-1.5 shrink-0">
+              <i class="fa-solid fa-image text-emerald-700"></i>
+              <span>Foto wählen</span>
+              <input type="file" accept="image/*" class="hidden" onchange="cookbookApp.handleCollectionPhotoUpload(event)">
+            </label>
+            <input type="text" id="col-image" placeholder="oder Bild-URL..." class="flex-1 min-w-0 px-3 py-2 rounded-xl bg-[#F8F6F1] border border-stone-200 text-xs">
+          </div>
+        </div>
+        <div class="flex items-center justify-between pt-2">
+          <button type="button" id="delete-col-btn" onclick="cookbookApp.deleteEditingCollection()" class="hidden px-3 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-semibold">Löschen</button>
+          <div class="flex gap-2 ml-auto">
+            <button type="button" onclick="cookbookApp.closeCollectionModal()" class="px-4 py-2 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700 text-xs font-semibold">Abbrechen</button>
+            <button type="submit" class="px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold">Speichern</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Bestätigung -->
+  <div id="confirm-modal" onclick="if (event.target === this) cookbookApp.closeConfirm()" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-6 space-y-4 shadow-2xl animate-fade-in">
+      <h3 id="confirm-title" class="font-serif-editorial text-lg font-bold text-[#1C231F]">Löschen bestätigen</h3>
+      <p id="confirm-text" class="text-sm text-stone-600"></p>
+      <div class="flex justify-end gap-2 pt-2">
+        <button type="button" onclick="cookbookApp.closeConfirm()" class="px-4 py-2 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700 text-xs font-semibold">Abbrechen</button>
+        <button type="button" id="confirm-ok-btn" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold">Löschen</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="hidden fixed bottom-20 left-1/2 -translate-x-1/2 z-50 bg-[#1C231F] text-white text-xs sm:text-sm font-medium px-4 py-2.5 rounded-full shadow-lg"></div>
+
+  <script>
+    const SUPABASE_URL = 'https://ptpxmvnnydjwzzwkscte.supabase.co';
+    const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_bBt-1SeWa4wPch7KhlGQ9Q_5aubI9fp';
+    const SUPABASE_TABLE = 'rezepte';
+    const SUPABASE_DOC_ID = 'unser_kochbuch_hauptstand';
+    const STORAGE_KEY = 'unser_kochbuch_data_v3';
+
+    const INITIAL_COLLECTIONS = [
+      { id: 'col-herzhaft', name: 'Herzhaft', icon: 'fa-utensils', image: 'https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=900&q=80' },
+      { id: 'col-suess', name: 'Süß', icon: 'fa-cake-candles', image: 'https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?auto=format&fit=crop&w=900&q=80' }
+    ];
+
+    const INITIAL_RECIPES = [
+      {
+        id: 'rec-1',
+        title: 'Cremige Tagliatelle mit Waldpilzen & Thymian',
+        collectionId: 'col-herzhaft',
+        time: '25 Min.',
+        servings: 4,
+        favorite: true,
+        notes: 'Schmeckt besonders aromatisch mit frisch geriebenem Parmesan.',
+        image: 'https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?auto=format&fit=crop&w=900&q=80',
+        ingredients: [
+          { amount: 400, unit: 'g', name: 'Tagliatelle' },
+          { amount: 300, unit: 'g', name: 'gemischte Pilze' },
+          { amount: 200, unit: 'ml', name: 'Kochsahne' }
+        ],
+        steps: ['Tagliatelle al dente kochen.', 'Pilze anbraten, ablöschen und unterheben.'],
+        updatedAt: 1700000000000
+      }
+    ];
+
+    class DigitalesKochbuch {
+      constructor() {
+        this.collections = [];
+        this.recipes = [];
+        this.updatedAt = 0;
+        this.activeCollectionId = null;
+        this.showOnlyFavs = false;
+        this.searchQuery = '';
+        this.currentRecipe = null;
+        this.currentServings = 4;
+        this.cookStepIndex = 0;
+        this.checkedCookIngredients = new Set();
+        this.confirmCallback = null;
+
+        this.loadLocal();
+        this.setupClearButtons();
+        this.render();
+        this.setupSwipeBack();
+        this.syncNow(false);
+
+        document.addEventListener('click', (e) => {
+          const btn = document.getElementById('menu-btn');
+          const dd = document.getElementById('menu-dropdown');
+          if (btn && dd && !btn.contains(e.target) && !dd.contains(e.target)) dd.classList.add('hidden');
+        });
+      }
+
+      getSupabaseHeaders(extra = {}) {
+        return {
+          'apikey': SUPABASE_PUBLISHABLE_KEY,
+          'Authorization': `Bearer ${SUPABASE_PUBLISHABLE_KEY}`,
+          'Content-Type': 'application/json',
+          ...extra
+        };
+      }
+
+      stripMarkdown(text = '') {
+        return String(text || '')
+          .replace(/!\[[^\]]*\]\([^)]*\)/g, ' ')
+          .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
+          .replace(/(\*\*|__)(.*?)\1/g, '$2')
+          .replace(/(`{1,3})([^`]*)\1/g, '$2')
+          .replace(/^#{1,6}\s+/gm, '')
+          .replace(/[ \t]+/g, ' ')
+          .trim();
+      }
+
+      cleanRecipeTitle(rawTitle = '') {
+        let t = this.stripMarkdown(rawTitle)
+          .replace(/\s*\|\s*(instagram|pinterest|tiktok|facebook|youtube|stashcook).*$/i, '')
+          .replace(/\s*[-–—]\s*(rezept|recipe|instagram|pinterest).*$/i, '')
+          .replace(/\b(by|von)\s+[a-z0-9._-]+(\s+[a-z0-9._-]+)?$/i, '')
+          .trim();
+
+        const parenMatch = t.match(/^(.+?)\s*\(([^)]+)\)\s*$/);
+        if (parenMatch) {
+          const mainPart = parenMatch[1].trim();
+          const inside = parenMatch[2].trim();
+          const looksLikeOrigin = /^(instagram|reel|post|recipe|rezept|oven-baked|with|mit|von|aus)\b/i.test(inside) ||
+            (this.isLikelyEnglish(inside) && !this.isLikelyEnglish(mainPart));
+          if (looksLikeOrigin && mainPart.length >= 3) t = mainPart;
+        }
+        return t.slice(0, 110).trim();
+      }
+
+      isJunkLine(line = '') {
+        const l = line.trim();
+        if (!l) return true;
+        if (/^(geteilt über|shared via|speichern\.\s*planen\.\s*kochen\.|webseite:|quelle:|url:|link:|follow|folgen|mehr rezepte|ähnliche rezepte)/i.test(l)) return true;
+        if (/^https?:\/\/\S+$/i.test(l)) return true;
+        if (/^[@#][a-z0-9_.-]+(\s*[@#][a-z0-9_.-]+){2,}$/i.test(l)) return true;
+        return false;
+      }
+
+      isBlockedImageUrl(url = '') {
+        const u = String(url || '').toLowerCase();
+        if (!u) return true;
+        return /(login|signin|sprite|favicon|logo|avatar|profile|badge|icon|emoji|blank|placeholder|1x1|pixel)/i.test(u);
+      }
+
+      extractMainPostUrl(text = '', fallbackUrl = '') {
+        if (fallbackUrl && /^https?:\/\/\S+$/i.test(fallbackUrl.trim())) return fallbackUrl.trim();
+        const webMatch = String(text || '').match(/(?:webseite|quelle|url|link)\s*:\s*(https?:\/\/\S+)/i);
+        if (webMatch) return webMatch[1].trim();
+        const igMatch = String(text || '').match(/https?:\/\/(?:www\.)?(?:instagr\.am|instagram\.com)\/(?:p|reel|tv)\/[^\s)>]+/i);
+        return igMatch ? igMatch[0].trim() : '';
+      }
+
+      setMainLinkInNotes(mainUrl = '', extraNote = '') {
+        const notesEl = document.getElementById('rec-notes');
+        const parts = [];
+        if (extraNote && extraNote.trim()) {
+          parts.push(this.stripMarkdown(extraNote).replace(/https?:\/\/\S+/gi, '').replace(/\s{2,}/g, ' ').trim());
+        }
+        if (mainUrl) parts.push(`Beitrag: ${mainUrl}`);
+        const finalNotes = parts.filter(Boolean).join('\n').trim();
+        if (finalNotes) notesEl.value = finalNotes;
+      }
+
+      normalizeIngredientKey(ing) {
+        if (ing.isSection) return `sec:${ing.name.toLowerCase().trim()}`;
+        const name = this.stripMarkdown(ing.name || '')
+          .toLowerCase()
+          .replace(/\(.*?\)/g, '')
+          .replace(/[^a-z0-9äöüß\s]/gi, ' ')
+          .replace(/\s+/g, ' ')
+          .trim();
+        const unit = (ing.unit || '').toLowerCase().trim();
+        return `ing:${name}|${unit}`;
+      }
+
+      resolveImageUrl(rawImg, baseUrl = '') {
+        if (!rawImg) return '';
+        let candidate = '';
+        if (Array.isArray(rawImg)) {
+          const first = rawImg.find(item => typeof item === 'string' || (item && item.url));
+          candidate = typeof first === 'string' ? first : (first?.url || '');
+        } else if (typeof rawImg === 'object') {
+          candidate = rawImg.url || rawImg.contentUrl || '';
+        } else if (typeof rawImg === 'string') {
+          candidate = rawImg.trim();
+        }
+        if (!candidate) return '';
+        try { return new URL(candidate, baseUrl || window.location.href).href; } catch { return candidate; }
+      }
+
+      applyRecipeImage(imgUrl, { force = false } = {}) {
+        const resolved = this.resolveImageUrl(imgUrl);
+        if (!resolved || this.isBlockedImageUrl(resolved)) return false;
+        const imgInput = document.getElementById('rec-image');
+        if (!force && imgInput.value.trim()) return false;
+        imgInput.value = resolved;
+        this.updatePhotoPreview();
+        this.setupClearButtons(document.getElementById('recipe-modal'));
+        return true;
+      }
+
+      attachClearButton(field) {
+        if (!field || field.dataset.hasClearBtn === '1') return;
+        const tag = field.tagName;
+        if (tag !== 'INPUT' && tag !== 'TEXTAREA') return;
+        const type = (field.getAttribute('type') || '').toLowerCase();
+        if (['hidden', 'file', 'number', 'checkbox', 'radio'].includes(type)) return;
+
+        field.dataset.hasClearBtn = '1';
+        const wrapper = document.createElement('div');
+        wrapper.className = 'clearable-wrap' + (tag === 'TEXTAREA' ? ' is-textarea' : '');
+        const parent = field.parentNode;
+        if (!parent) return;
+        parent.insertBefore(wrapper, field);
+        wrapper.appendChild(field);
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'clear-field-btn hidden';
+        btn.setAttribute('aria-label', 'Feld leeren');
+        btn.innerHTML = '<i class="fa-solid fa-xmark"></i>';
+
+        const syncVisibility = () => btn.classList.toggle('hidden', !field.value);
+        btn.addEventListener('click', (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          field.value = '';
+          field.dispatchEvent(new Event('input', { bubbles: true }));
+          syncVisibility();
+          field.focus();
+        });
+        field.addEventListener('input', syncVisibility);
+        field._syncClearBtn = syncVisibility;
+        syncVisibility();
+        wrapper.appendChild(btn);
+      }
+
+      setupClearButtons(root = document) {
+        root.querySelectorAll('input, textarea').forEach((el) => {
+          this.attachClearButton(el);
+          if (typeof el._syncClearBtn === 'function') el._syncClearBtn();
+        });
+      }
+
+      setupSwipeBack() {
+        let startX = 0, startY = 0, activeTarget = null, mode = null, currentDelta = 0;
+        document.addEventListener('touchstart', (e) => {
+          if (!e.touches || e.touches.length !== 1) return;
+          const t = e.touches[0];
+          startX = t.clientX; startY = t.clientY; currentDelta = 0; mode = null; activeTarget = null;
+          if (startX <= 36) {
+            const detailModal = document.getElementById('detail-modal');
+            if (detailModal && !detailModal.classList.contains('hidden')) {
+              activeTarget = detailModal.firstElementChild; mode = 'x';
+            } else if ((this.activeCollectionId || this.showOnlyFavs) && !document.getElementById('list-section').classList.contains('hidden')) {
+              activeTarget = document.getElementById('list-section'); mode = 'x';
+            }
+          }
+        }, { passive: true });
+        document.addEventListener('touchmove', (e) => {
+          if (!activeTarget || mode !== 'x' || !e.touches?.length) return;
+          const dx = e.touches[0].clientX - startX;
+          const dy = e.touches[0].clientY - startY;
+          if (dx > 0 && Math.abs(dx) > Math.abs(dy)) {
+            currentDelta = Math.min(dx, window.innerWidth * 0.85);
+            activeTarget.style.transform = `translateX(${currentDelta}px)`;
+          }
+        }, { passive: true });
+        const finish = () => {
+          if (!activeTarget) return;
+          const target = activeTarget, delta = currentDelta;
+          activeTarget = null; mode = null; currentDelta = 0;
+          target.classList.add('swipe-transition');
+          if (delta >= 85) {
+            target.style.transform = 'translateX(260px)';
+            setTimeout(() => { target.style.transform = ''; this.handleBackNavigation(); }, 160);
+          } else {
+            target.style.transform = '';
+          }
+        };
+        document.addEventListener('touchend', finish, { passive: true });
+      }
+
+      handleBackNavigation() {
+        const detail = document.getElementById('detail-modal');
+        if (detail && !detail.classList.contains('hidden')) return this.closeDetail();
+        if (this.activeCollectionId || this.showOnlyFavs) this.goHome();
+      }
+
+      escapeHtml(str) {
+        return String(str ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+
+      toast(msg) {
+        const el = document.getElementById('toast');
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.remove('hidden');
+        clearTimeout(this._toastTimer);
+        this._toastTimer = setTimeout(() => el.classList.add('hidden'), 3000);
+      }
+
+      loadLocal() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const data = JSON.parse(raw);
+            if (Array.isArray(data.collections) && data.collections.length) this.collections = data.collections;
+            if (Array.isArray(data.recipes)) this.recipes = data.recipes;
+            this.updatedAt = data.updatedAt || 0;
+          }
+        } catch {}
+        if (!this.collections.length) {
+          this.collections = JSON.parse(JSON.stringify(INITIAL_COLLECTIONS));
+          this.recipes = JSON.parse(JSON.stringify(INITIAL_RECIPES));
+        }
+      }
+
+      saveLocal(pushToCloud = true) {
+        this.updatedAt = Date.now();
+        const payload = { collections: this.collections, recipes: this.recipes, updatedAt: this.updatedAt };
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(payload)); } catch {}
+        if (pushToCloud) this.pushCloud(payload);
+      }
+
+      async pushCloud(payload) {
+        const badge = document.getElementById('sync-badge');
+        const dot = document.getElementById('sync-dot');
+        try {
+          if (badge) badge.textContent = 'Speichert...';
+          const res = await fetch(`${SUPABASE_URL}/rest/v1/${SUPABASE_TABLE}?on_conflict=id`, {
+            method: 'POST',
+            headers: this.getSupabaseHeaders({ 'Prefer': 'resolution=merge-duplicates,return=minimal' }),
+            body: JSON.stringify([{
+              id: SUPABASE_DOC_ID,
+              daten: payload,
+              aktualisiert_am: new Date(payload.updatedAt || Date.now()).toISOString()
+            }])
+          });
+          if (!res.ok) throw new Error();
+          if (badge) badge.textContent = 'Aktiv';
+          if (dot) dot.className = 'w-2 h-2 rounded-full bg-emerald-600';
+          return true;
+        } catch {
+          if (badge) badge.textContent = 'Offline';
+          if (dot) dot.className = 'w-2 h-2 rounded-full bg-amber-500';
+          return false;
+        }
+      }
+
+      async syncNow(manual = false) {
+        if (manual) this.closeMenu();
+        try {
+          const res = await fetch(`${SUPABASE_URL}/rest/v1/${SUPABASE_TABLE}?id=eq.${encodeURIComponent(SUPABASE_DOC_ID)}&select=id,daten,aktualisiert_am&_t=${Date.now()}`, {
+            headers: this.getSupabaseHeaders()
+          });
+          if (!res.ok) throw new Error();
+          const rows = await res.json();
+          const remote = rows?.[0]?.daten;
+          if (remote && Number(remote.updatedAt || 0) > (this.updatedAt || 0)) {
+            this.collections = remote.collections || this.collections;
+            this.recipes = remote.recipes || this.recipes;
+            this.updatedAt = Number(remote.updatedAt);
+            localStorage.setItem(STORAGE_KEY, JSON.stringify({ collections: this.collections, recipes: this.recipes, updatedAt: this.updatedAt }));
+            this.render();
+            if (manual) this.toast('Aus Supabase aktualisiert.');
+          } else if (manual) {
+            await this.pushCloud({ collections: this.collections, recipes: this.recipes, updatedAt: this.updatedAt || Date.now() });
+            this.toast('Synchronisiert.');
+          }
+        } catch {
+          if (manual) this.toast('Offline – lokaler Stand aktiv.');
+        }
+      }
+
+      toggleMenu(e) { e.stopPropagation(); document.getElementById('menu-dropdown').classList.toggle('hidden'); }
+      closeMenu() { document.getElementById('menu-dropdown').classList.add('hidden'); }
+      refreshApp() { this.closeMenu(); location.replace(`${location.pathname}?_cb=${Date.now()}`); }
+      downloadHtml() {
+        this.closeMenu();
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(new Blob(['<!DOCTYPE html>\n' + document.documentElement.outerHTML], { type: 'text/html;charset=utf-8' }));
+        a.download = 'index.html';
+        a.click();
+      }
+
+      setSearch(v) { this.searchQuery = v.trim().toLowerCase(); document.getElementById('clear-search').classList.toggle('hidden', !this.searchQuery); this.render(); }
+      clearSearch() { this.searchQuery = ''; document.getElementById('search-input').value = ''; document.getElementById('clear-search').classList.add('hidden'); this.render(); }
+      goHome() { this.activeCollectionId = null; this.showOnlyFavs = false; this.render(); }
+      showFavorites() { this.activeCollectionId = null; this.showOnlyFavs = true; this.render(); }
+      openCollection(id) { this.activeCollectionId = id; this.showOnlyFavs = false; this.render(); }
+
+      render() {
+        const homeEl = document.getElementById('home-section');
+        const listEl = document.getElementById('list-section');
+        const editColBtn = document.getElementById('edit-col-btn');
+
+        if (this.searchQuery || this.showOnlyFavs || this.activeCollectionId) {
+          homeEl.classList.add('hidden');
+          listEl.classList.remove('hidden');
+          editColBtn.classList.toggle('hidden', !this.activeCollectionId || Boolean(this.searchQuery) || this.showOnlyFavs);
+
+          let list = this.recipes;
+          if (this.searchQuery) {
+            const terms = this.searchQuery.split(/[,+]+/).map(s => s.trim()).filter(Boolean);
+            list = list.filter(r => terms.every(t => [r.title, r.notes || '', ...(r.ingredients || []).map(i => i.name)].join(' ').toLowerCase().includes(t)));
+            document.getElementById('list-title').textContent = `Suche: ${terms.join(' + ')}`;
+          } else if (this.showOnlyFavs) {
+            list = list.filter(r => r.favorite);
+            document.getElementById('list-title').textContent = 'Unsere Favoriten';
+          } else {
+            const col = this.collections.find(c => c.id === this.activeCollectionId);
+            list = list.filter(r => r.collectionId === this.activeCollectionId);
+            document.getElementById('list-title').textContent = col ? col.name : 'Rezepte';
+          }
+          document.getElementById('list-subtitle').textContent = `${list.length} ${list.length === 1 ? 'Rezept' : 'Rezepte'}`;
+          this.renderRecipes(list);
+          return;
+        }
+
+        listEl.classList.add('hidden');
+        homeEl.classList.remove('hidden');
+        document.getElementById('collections-grid').innerHTML = this.collections.map(col => {
+          const count = this.recipes.filter(r => r.collectionId === col.id).length;
+          return `
+            <div onclick="cookbookApp.openCollection('${col.id}')" class="group relative h-44 sm:h-52 rounded-3xl overflow-hidden cursor-pointer border border-stone-200/80 shadow-sm">
+              ${col.image ? `<img src="${col.image}" alt="${this.escapeHtml(col.name)}" class="absolute inset-0 w-full h-full object-cover">` : ''}
+              <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/30 to-black/10"></div>
+              <div class="relative h-full p-5 sm:p-6 flex flex-col justify-end text-white">
+                <h3 class="font-serif-editorial text-2xl font-bold">${this.escapeHtml(col.name)}</h3>
+                <p class="text-xs sm:text-sm text-white/85">${count} ${count === 1 ? 'Rezept' : 'Rezepte'}</p>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      renderRecipes(list) {
+        const box = document.getElementById('recipes-list');
+        if (!list.length) {
+          box.innerHTML = `<div class="bg-white rounded-3xl border border-stone-200 p-8 text-center text-sm text-stone-500">Keine passenden Rezepte gefunden.</div>`;
+          return;
+        }
+        box.innerHTML = list.map(r => `
+          <div onclick="cookbookApp.openDetail('${r.id}')" class="bg-white hover:bg-[#FAF9F6] rounded-2xl border border-stone-200/80 p-3 flex items-center gap-3.5 cursor-pointer">
+            <div class="w-20 h-20 rounded-xl bg-[#EDF4EF] overflow-hidden shrink-0">
+              ${r.image ? `<img src="${r.image}" alt="${this.escapeHtml(r.title)}" class="w-full h-full object-cover">` : ''}
+            </div>
+            <div class="flex-1 min-w-0">
+              <h3 class="font-serif-editorial font-bold text-base sm:text-lg text-[#1C231F] line-clamp-2">${this.escapeHtml(r.title)}</h3>
+              ${r.time ? `<p class="text-xs text-stone-500 mt-1">${this.escapeHtml(r.time)}</p>` : ''}
+            </div>
+            <button type="button" onclick="event.stopPropagation(); cookbookApp.toggleListFav('${r.id}')" class="p-2">
+              <i class="${r.favorite ? 'fa-solid fa-heart text-rose-500' : 'fa-regular fa-heart text-stone-400'}"></i>
+            </button>
+          </div>
+        `).join('');
+      }
+
+      toggleListFav(id) { const r = this.recipes.find(x => x.id === id); if (!r) return; r.favorite = !r.favorite; this.saveLocal(true); this.render(); }
+      openDetail(id) { const r = this.recipes.find(x => x.id === id); if (!r) return; this.currentRecipe = r; this.currentServings = r.servings || 4; this.renderDetail(); document.getElementById('detail-modal').classList.remove('hidden'); }
+      closeDetail() { document.getElementById('detail-modal').classList.add('hidden'); this.currentRecipe = null; }
+      stepServings(delta) { const next = this.currentServings + delta; if (next >= 1 && next <= 30) { this.currentServings = next; this.renderDetail(); } }
+      toggleDetailFav() { if (!this.currentRecipe) return; this.currentRecipe.favorite = !this.currentRecipe.favorite; this.saveLocal(true); this.renderDetail(); this.render(); }
+
+      renderDetail() {
+        const r = this.currentRecipe;
+        if (!r) return;
+        const col = this.collections.find(c => c.id === r.collectionId);
+        document.getElementById('detail-col-badge').textContent = col ? col.name : 'Rezept';
+        document.getElementById('detail-title').textContent = r.title;
+        const imgBox = document.getElementById('detail-img-box');
+        if (r.image) { document.getElementById('detail-img').src = r.image; imgBox.classList.remove('hidden'); } else imgBox.classList.add('hidden');
+        document.getElementById('detail-fav-icon').className = r.favorite ? 'fa-solid fa-heart text-rose-500 text-base' : 'fa-regular fa-heart text-stone-600 text-base';
+        document.getElementById('detail-servings').textContent = this.currentServings;
+        document.getElementById('detail-time').textContent = r.time || '–';
+        const notesBox = document.getElementById('detail-notes-box');
+        if (r.notes) { document.getElementById('detail-notes').textContent = r.notes; notesBox.classList.remove('hidden'); } else notesBox.classList.add('hidden');
+
+        const factor = this.currentServings / (r.servings || 4);
+        document.getElementById('detail-ingredients').innerHTML = (r.ingredients || []).map(i => {
+          if (i.isSection) return `<li class="pt-2 text-xs font-bold uppercase text-emerald-800">${this.escapeHtml(i.name)}</li>`;
+          const amt = (i.amount !== null && i.amount !== undefined && !isNaN(i.amount)) ? `<strong class="text-emerald-900">${Math.round(i.amount * factor * 100) / 100}${i.unit ? ' ' + this.escapeHtml(i.unit) : ''}</strong> ` : '';
+          return `<li class="border-b border-stone-200/50 pb-1.5 last:border-b-0">${amt}${this.escapeHtml(i.name)}</li>`;
+        }).join('');
+
+        let stepNo = 0;
+        document.getElementById('detail-steps').innerHTML = (r.steps || []).map(raw => {
+          const item = typeof raw === 'string' ? { isSection: false, text: raw } : raw;
+          if (item.isSection) return `<li class="pt-2 text-xs font-bold uppercase text-emerald-900">${this.escapeHtml(item.text)}</li>`;
+          stepNo += 1;
+          return `<li class="bg-[#F8F6F1]/80 border border-stone-200/70 rounded-2xl p-4 flex gap-3.5"><span class="w-7 h-7 rounded-full bg-[#EDF4EF] text-emerald-800 font-bold text-xs flex items-center justify-center shrink-0">${stepNo}</span><p class="text-sm sm:text-base">${this.escapeHtml(item.text)}</p></li>`;

@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#047857">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Unser&#160;Kochbuch">
+  <meta name="mobile-web-app-capable" content="yes">
+  <link id="favicon-svg" rel="icon" type="image/png" href="">
+  <link id="apple-touch-icon" rel="apple-touch-icon" sizes="180x180" href="">
+  <link id="app-manifest" rel="manifest" href="">
+  <title>Unser Kochbuch – Sammlung unserer Lieblingsrezepte</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Lora:ital,wght@0,600;0,700;1,500&amp;display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #F8F6F1;
+      color: #1C231F;
+    }
+    .font-serif-editorial {
+      font-family: 'Lora', Georgia, serif;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in {
+      animation: fadeIn 0.22s ease-out forwards;
+    }
+    .swipe-transition {
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.24s ease-out;
+    }
+    .clearable-wrap {
+      position: relative;
+      display: block;
+      width: 100%;
+    }
+    .clearable-wrap > input,
+    .clearable-wrap > textarea {
+      width: 100%;
+      padding-right: 1.85rem;
+    }
+    #search-input {
+      padding-left: 2.35rem;
+      padding-right: 2.1rem;
+    }
+    .clear-field-btn {
+      position: absolute;
+      right: 0.4rem;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 1.25rem;
+      height: 1.25rem;
+      border-radius: 9999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #78716c;
+      background: rgba(248, 246, 241, 0.92);
+      font-size: 0.7rem;
+      cursor: pointer;
+      transition: color 0.15s ease, background-color 0.15s ease;
+    }
+    .clearable-wrap.is-textarea > .clear-field-btn {
+      top: 0.55rem;
+      transform: none;
+    }
+    .clear-field-btn:hover {
+      color: #1c1917;
+      background: #e7e5e4;
+    }
+    .clear-field-btn.hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col pb-24">
+
+  <!-- Obere Kopfleiste -->
+  <header class="sticky top-0 z-30 bg-[#F8F6F1]/95 backdrop-blur-md border-b border-stone-200/90">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <button type="button" onclick="cookbookApp.goHome()" class="flex items-center gap-3 text-left min-w-0 group">
+        <div class="w-10 h-10 rounded-xl bg-emerald-700 text-white flex items-center justify-center shrink-0 shadow-xs group-hover:bg-emerald-800 transition overflow-hidden">
+          <svg viewBox="0 0 100 100" class="w-full h-full" aria-hidden="true">
+            <rect width="100" height="100" rx="22" fill="#047857"></rect>
+            <path d="M50 32c-7-5-17-7-28-7v44c11 0 21 2 28 7 7-5 17-7 28-7V25c-11 0-21 2-28 7z" fill="#ffffff"></path>
+            <path d="M50 32v44" stroke="#a7f3d0" stroke-width="3"></path>
+            <path d="M30 41h12M30 49h12M30 57h9M58 41h12M58 49h12M58 57h9" stroke="#047857" stroke-width="3.2" stroke-linecap="round"></path>
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <h1 class="font-serif-editorial font-bold text-base sm:text-lg text-[#1C231F] leading-tight truncate">
+            Unser Kochbuch
+          </h1>
+          <p class="text-[11px] sm:text-xs text-stone-500 truncate">
+            Sammlung unserer Lieblingsrezepte
+          </p>
+        </div>
+      </button>
+
+      <div class="relative">
+        <button type="button" id="menu-btn" onclick="cookbookApp.toggleMenu(event)" class="px-3.5 py-2 rounded-xl bg-stone-200/75 hover:bg-stone-200 text-stone-800 text-xs sm:text-sm font-semibold flex items-center gap-2 transition">
+          <span id="sync-dot" class="w-2 h-2 rounded-full bg-emerald-600"></span>
+          <span>Menü</span>
+          <i class="fa-solid fa-chevron-down text-[10px] text-stone-500"></i>
+        </button>
+
+        <div id="menu-dropdown" class="absolute right-0 mt-2 w-56 rounded-2xl bg-white shadow-xl border border-stone-200 py-2 z-50 animate-fade-in hidden">
+          <button type="button" onclick="cookbookApp.syncNow(true)" class="w-full px-4 py-2.5 text-left text-sm text-stone-800 hover:bg-[#EDF4EF] flex items-center justify-between transition">
+            <span class="flex items-center gap-2.5 font-medium">
+              <i class="fa-solid fa-arrows-rotate text-emerald-700 w-4"></i>
+              Sync
+            </span>
+            <span id="sync-badge" class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">Aktiv</span>
+          </button>
+          <button type="button" onclick="cookbookApp.refreshApp()" class="w-full px-4 py-2.5 text-left text-sm text-stone-800 hover:bg-[#EDF4EF] flex items-center gap-2.5 font-medium transition">
+            <i class="fa-solid fa-rotate text-emerald-700 w-4"></i>
+            App aktualisieren
+          </button>
+          <button type="button" onclick="cookbookApp.downloadHtml()" class="w-full px-4 py-2.5 text-left text-sm text-stone-800 hover:bg-[#EDF4EF] flex items-center gap-2.5 font-medium transition">
+            <i class="fa-solid fa-file-arrow-down text-emerald-700 w-4"></i>
+            App speichern
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hauptbereich -->
+  <main class="flex-1 w-full max-w-4xl mx-auto px-4 sm:px-6 pt-6 space-y-6">
+    <!-- Suchleiste -->
+    <div class="relative">
+      <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-stone-400 text-sm z-10 pointer-events-none"></i>
+      <div class="clearable-wrap"><input type="text" id="search-input" oninput="cookbookApp.setSearch(this.value)" placeholder="Rezept oder Zutaten suchen (z. B. Pilze + Sahne)..." class="w-full py-3 rounded-2xl bg-white border border-stone-200/90 shadow-2xs focus:outline-none focus:ring-2 focus:ring-emerald-600/25 focus:border-emerald-600/40 text-sm text-[#1C231F] placeholder:text-stone-400" data-has-clear-btn="1"><button type="button" class="clear-field-btn hidden" aria-label="Feld leeren"><i class="fa-solid fa-xmark"></i></button></div>
+      <button type="button" id="clear-search" onclick="cookbookApp.clearSearch()" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-stone-400 hover:text-stone-700 p-1 z-10">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+
+    <!-- Sammlungen-Startseite -->
+    <section id="home-section" class="space-y-5 animate-fade-in">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="font-serif-editorial text-xl sm:text-2xl font-bold text-[#1C231F]">Unsere Sammlungen</h2>
+          <p class="text-xs sm:text-sm text-stone-500 mt-0.5">Wähle eine Sammlung oder lege ein neues Rezept an</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="cookbookApp.openRecipeModal()" class="px-3.5 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs sm:text-sm font-semibold flex items-center gap-1.5 shadow-2xs transition">
+            <i class="fa-solid fa-plus text-xs"></i>
+            <span>Neues Rezept</span>
+          </button>
+          <button type="button" onclick="cookbookApp.openCollectionModal()" class="px-3.5 py-2 rounded-xl bg-[#EDF4EF] hover:bg-[#DFECE3] text-emerald-900 border border-emerald-900/10 text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition">
+            <i class="fa-solid fa-folder-plus text-emerald-700"></i>
+            <span>Neue Sammlung</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="collections-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5"></div>
+    </section>
+
+    <!-- Rezeptliste -->
+    <section id="list-section" class="hidden space-y-4 animate-fade-in">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <button type="button" onclick="cookbookApp.goHome()" class="w-10 h-10 rounded-xl bg-white border border-stone-200 hover:bg-stone-100 flex items-center justify-center text-stone-700 shrink-0 transition">
+            <i class="fa-solid fa-arrow-left"></i>
+          </button>
+          <div class="min-w-0">
+            <h2 id="list-title" class="font-serif-editorial text-xl sm:text-2xl font-bold text-[#1C231F] truncate">Rezepte</h2>
+            <p id="list-subtitle" class="text-xs text-stone-500"></p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" id="edit-col-btn" onclick="cookbookApp.editActiveCollection()" class="hidden px-3 py-2 rounded-xl bg-white border border-stone-200 hover:bg-stone-100 text-stone-700 text-xs font-semibold flex items-center gap-1.5 transition">
+            <i class="fa-solid fa-pen text-[11px]"></i>
+            <span>Sammlung</span>
+          </button>
+          <button type="button" onclick="cookbookApp.openRecipeModal()" class="px-3.5 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs sm:text-sm font-semibold flex items-center gap-1.5 shadow-2xs transition">
+            <i class="fa-solid fa-plus text-xs"></i>
+            <span>Neues Rezept</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="recipes-list" class="space-y-3"></div>
+    </section>
+  </main>
+
+  <!-- Untere Navigationsleiste -->
+  <nav class="fixed bottom-0 inset-x-0 z-30 bg-[#EDF4EF]/95 backdrop-blur-md border-t border-emerald-950/10">
+    <div class="max-w-lg mx-auto px-4 h-16 grid grid-cols-3 items-center">
+      <button type="button" id="nav-home" onclick="cookbookApp.goHome()" class="h-12 flex flex-col items-center justify-center gap-1 rounded-xl bg-emerald-700/10 text-emerald-800 font-semibold transition">
+        <i class="fa-solid fa-house text-xl leading-none"></i>
+        <span class="text-[11px] leading-none">Home</span>
+      </button>
+      <button type="button" onclick="cookbookApp.openRecipeModal()" class="h-12 flex flex-col items-center justify-center gap-1 rounded-xl text-emerald-800 hover:bg-emerald-900/5 font-semibold transition">
+        <i class="fa-solid fa-plus text-2xl leading-none"></i>
+        <span class="text-[11px] leading-none">Hinzufügen</span>
+      </button>
+      <button type="button" id="nav-fav" onclick="cookbookApp.showFavorites()" class="h-12 flex flex-col items-center justify-center gap-1 rounded-xl text-emerald-800/75 hover:text-emerald-800 font-semibold transition">
+        <i class="fa-solid fa-heart text-xl leading-none"></i>
+        <span class="text-[11px] leading-none">Favoriten</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Rezept-Leseansicht -->
+  <div id="detail-modal" onclick="if (event.target === this) cookbookApp.closeDetail()" class="hidden fixed inset-0 z-40 bg-black/50 backdrop-blur-xs overflow-y-auto p-0 sm:p-6">
+    <div class="max-w-3xl mx-auto bg-white sm:rounded-3xl shadow-2xl overflow-hidden min-h-screen sm:min-h-0 animate-fade-in">
+      <div class="sticky top-0 z-10 bg-white/95 backdrop-blur-md border-b border-stone-100 px-4 sm:px-6 py-3 flex items-center justify-between gap-2">
+        <button type="button" onclick="cookbookApp.closeDetail()" class="px-3 py-2 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-800 text-xs sm:text-sm font-semibold flex items-center gap-2 transition">
+          <i class="fa-solid fa-arrow-left"></i>
+          <span>Zurück</span>
+        </button>
+
+        <div class="flex items-center gap-1.5 sm:gap-2">
+          <button type="button" onclick="cookbookApp.openCookMode()" class="px-3 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition">
+            <i class="fa-solid fa-fire-burner"></i>
+            <span>Kochmodus</span>
+          </button>
+          <button type="button" onclick="cookbookApp.editCurrentRecipe()" title="Rezept bearbeiten" class="w-9 h-9 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700 flex items-center justify-center transition">
+            <i class="fa-solid fa-pen text-sm"></i>
+          </button>
+          <button type="button" onclick="cookbookApp.askDeleteCurrentRecipe()" title="Rezept löschen" class="w-9 h-9 rounded-xl bg-stone-100 hover:bg-rose-50 text-stone-700 hover:text-rose-600 flex items-center justify-center transition">
+            <i class="fa-solid fa-trash text-sm"></i>
+          </button>
+          <button type="button" id="detail-fav-btn" onclick="cookbookApp.toggleDetailFav()" title="Favorit" class="w-9 h-9 rounded-xl bg-stone-100 hover:bg-rose-50 flex items-center justify-center transition">
+            <i id="detail-fav-icon" class="fa-regular fa-heart text-base"></i>
+          </button>
+        </div>
+      </div>
+
+      <div id="detail-img-box" class="h-56 sm:h-72 bg-[#EDF4EF] overflow-hidden">
+        <img id="detail-img" src="" alt="" class="w-full h-full object-cover">
+      </div>
+
+      <div class="p-6 sm:p-8 space-y-6">
+        <div class="space-y-1">
+          <span id="detail-col-badge" class="inline-block text-[11px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-full bg-[#EDF4EF] text-emerald-800"></span>
+          <h2 id="detail-title" class="font-serif-editorial text-2xl sm:text-3xl font-bold text-[#1C231F]"></h2>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="bg-[#F8F6F1] border border-stone-200/80 rounded-2xl p-3.5 flex items-center justify-between">
+            <span class="text-xs font-bold uppercase tracking-wider text-stone-500">Portionen</span>
+            <div class="flex items-center gap-2 bg-white border border-stone-200 rounded-xl px-2 py-1">
+              <button type="button" onclick="cookbookApp.stepServings(-1)" class="w-7 h-7 rounded-lg hover:bg-stone-100 font-bold">−</button>
+              <span id="detail-servings" class="min-w-[1.5rem] text-center font-bold text-sm">4</span>
+              <button type="button" onclick="cookbookApp.stepServings(1)" class="w-7 h-7 rounded-lg hover:bg-stone-100 font-bold">+</button>
+            </div>
+          </div>
+          <div class="bg-[#F8F6F1] border border-stone-200/80 rounded-2xl p-3.5 flex items-center justify-between">
+            <span class="text-xs font-bold uppercase tracking-wider text-stone-500">Zubereitungszeit</span>
+            <span id="detail-time" class="font-bold text-sm bg-white border border-stone-200 rounded-xl px-3 py-1.5"></span>
+          </div>
+          <div id="detail-notes-box" class="hidden sm:col-span-2 bg-[#F8F6F1] border border-stone-200/80 rounded-2xl p-4 space-y-1">
+            <span class="text-xs font-bold uppercase tracking-wider text-stone-500">Anmerkungen</span>
+            <p id="detail-notes" class="text-sm text-[#1C231F] whitespace-pre-line break-all"></p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+          <div class="md:col-span-5 bg-[#F8F6F1]/70 rounded-2xl p-5 border border-stone-200/60 self-start">
+            <h3 class="font-serif-editorial text-lg font-bold mb-3 pb-2 border-b border-stone-200">Zutaten</h3>
+            <ul id="detail-ingredients" class="space-y-2 text-sm"></ul>
+          </div>
+          <div class="md:col-span-7 space-y-3">
+            <h3 class="font-serif-editorial text-lg font-bold pb-2 border-b border-stone-200">Zubereitung</h3>
+            <ol id="detail-steps" class="space-y-3.5 text-sm sm:text-base leading-relaxed"></ol>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Kochmodus Vollbild -->
+  <div id="cook-modal" class="hidden fixed inset-0 z-50 bg-[#1C231F] text-white flex flex-col">
+    <div class="px-4 sm:px-6 py-4 border-b border-white/10 flex items-center justify-between gap-3">
+      <div class="min-w-0">
+        <span class="text-[11px] uppercase tracking-wider text-emerald-400 font-bold">Kochmodus</span>
+        <h3 id="cook-title" class="font-serif-editorial text-lg sm:text-xl font-bold truncate"></h3>
+      </div>
+      <button type="button" onclick="cookbookApp.closeCookMode()" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs sm:text-sm font-semibold flex items-center gap-1.5 shrink-0">
+        <i class="fa-solid fa-xmark"></i>
+        <span>Beenden</span>
+      </button>
+    </div>
+    <div class="flex-1 overflow-y-auto p-5 sm:p-8 max-w-3xl w-full mx-auto space-y-6">
+      <div class="bg-white/5 rounded-2xl p-4 sm:p-5 border border-white/10">
+        <h4 class="text-xs font-bold uppercase tracking-wider text-emerald-300 mb-3">Zutaten (antippen zum Abhaken)</h4>
+        <ul id="cook-ingredients" class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm sm:text-base"></ul>
+      </div>
+      <div class="bg-white/10 rounded-3xl p-6 sm:p-8 border border-white/15 space-y-4">
+        <div class="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-emerald-300">
+          <span id="cook-step-counter">Schritt 1 von 1</span>
+          <span id="cook-step-section" class="hidden px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-200"></span>
+        </div>
+        <p id="cook-step-text" class="text-xl sm:text-2xl leading-relaxed font-medium"></p>
+      </div>
+    </div>
+    <div class="p-4 sm:p-5 border-t border-white/10 bg-[#161C18]">
+      <div class="max-w-3xl mx-auto flex items-center justify-between gap-3">
+        <button type="button" id="cook-prev-btn" onclick="cookbookApp.stepCook(-1)" class="px-5 py-3 rounded-2xl bg-white/10 hover:bg-white/20 disabled:opacity-35 text-sm font-semibold flex items-center gap-2">
+          <i class="fa-solid fa-arrow-left"></i>
+          <span>Zurück</span>
+        </button>
+        <button type="button" id="cook-next-btn" onclick="cookbookApp.stepCook(1)" class="px-6 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-sm font-semibold flex items-center gap-2">
+          <span>Nächster Schritt</span>
+          <i class="fa-solid fa-arrow-right"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Rezept anlegen / bearbeiten Modal -->
+  <div id="recipe-modal" onclick="if (event.target === this) cookbookApp.closeRecipeModal()" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-xs overflow-y-auto p-3 sm:p-6">
+    <div id="recipe-modal-card" class="bg-white rounded-3xl max-w-2xl w-full mx-auto p-5 sm:p-7 space-y-5 shadow-2xl animate-fade-in my-4 swipe-transition">
+      <div id="recipe-modal-header" class="flex flex-col gap-2 border-b border-stone-100 pb-3 touch-none">
+        <div class="w-10 h-1.5 rounded-full bg-stone-300 mx-auto"></div>
+        <div class="flex items-center justify-between">
+          <h3 id="recipe-modal-heading" class="font-serif-editorial text-xl font-bold text-[#1C231F]">Neues Rezept anlegen</h3>
+          <button type="button" onclick="cookbookApp.closeRecipeModal()" class="text-stone-400 hover:text-stone-700 p-1.5">
+            <i class="fa-solid fa-xmark text-lg"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Import-Helfer direkt im Rezept-Menü -->
+      <div class="bg-[#EDF4EF]/75 border border-emerald-900/10 rounded-2xl p-3.5 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="text-xs font-bold uppercase tracking-wider text-emerald-900">Schnell übernehmen</span>
+          <div class="flex flex-wrap gap-1.5">
+            <label class="cursor-pointer px-3 py-1.5 rounded-xl bg-white hover:bg-emerald-50 text-emerald-900 border border-emerald-900/15 text-xs font-semibold flex items-center gap-1.5 transition">
+              <i class="fa-solid fa-camera text-emerald-700"></i>
+              <span>Aus Foto / Bild auslesen</span>
+              <input type="file" id="ocr-file-input" accept="image/*" class="hidden" onchange="cookbookApp.handleOcrImage(event)">
+            </label>
+            <button type="button" onclick="cookbookApp.toggleImportPanel('link')" class="px-3 py-1.5 rounded-xl bg-white hover:bg-emerald-50 text-emerald-900 border border-emerald-900/15 text-xs font-semibold flex items-center gap-1.5 transition">
+              <i class="fa-solid fa-link text-emerald-700"></i>
+              <span>Aus Link / Text</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="import-link-panel" class="hidden space-y-2 pt-1">
+          <div class="flex flex-col sm:flex-row gap-2">
+            <div class="clearable-wrap is-textarea"><textarea id="import-input" rows="2" placeholder="Rezept-Link oder Rezepttext einfügen..." class="flex-1 px-3 py-2 rounded-xl bg-white border border-stone-200 text-xs sm:text-sm" data-has-clear-btn="1"></textarea><button type="button" class="clear-field-btn hidden" aria-label="Feld leeren"><i class="fa-solid fa-xmark"></i></button></div>
+            <button type="button" onclick="cookbookApp.runImport()" class="px-3.5 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold shrink-0 self-start sm:self-stretch">
+              Übernehmen
+            </button>
+          </div>
+          <p id="import-status" class="hidden text-xs text-emerald-900"></p>
+        </div>
+        <p id="ocr-status" class="hidden text-xs text-emerald-900"></p>
+      </div>
+
+      <form onsubmit="cookbookApp.saveRecipeForm(event)" class="space-y-4">
+        <input type="hidden" id="edit-recipe-id" value="">
+
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-stone-500 mb-1">Rezepttitel *</label>
+          <div class="clearable-wrap"><input type="text" id="rec-title" required="" placeholder="z. B. Cremige Pilzpfanne" class="w-full px-3.5 py-2.5 rounded-xl bg-[#F8F6F1] border border-stone-200 text-sm" data-has-clear-btn="1"><button type="button" class="clear-field-btn hidden" aria-label="Feld leeren"><i class="fa-solid fa-xmark"></i></button></div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-stone-500 mb-1">Sammlung</label>
+            <select id="rec-col" class="w-full px-3 py-2.5 rounded-xl bg-[#F8F6F1] border border-stone-200 text-sm"></select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-stone-500 mb-1">Portionen</label>
+            <input type="number" id="rec-servings" min="1" max="30" value="4" class="w-full px-3 py-2.5 rounded-xl bg-[#F8F6F1] border border-stone-200 text-sm">
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-stone-500 mb-1">Zubereitungszeit</label>
+            <div class="clearable-wrap"><input type="text" id="rec-time" placeholder="z. B. 25 Min." class="w-full px-3 py-2.5 rounded-xl bg-[#F8F6F1] border border-stone-200 text-sm" data-has-clear-btn="1"><button type="button" class="clear-field-btn hidden" aria-label="Feld leeren"><i class="fa-solid fa-xmark"></i></button></div>
+          </div>
+        </div>
+
+        <!-- Rezeptbild -->
+        <div class="space-y-1.5">
+          <label class="block text-xs font-bold uppercase tracking-wider text-stone-500">Rezeptfoto</label>
+          <div class="flex flex-wrap items-center gap-2">
+            <label class="cursor-pointer px-3.5 py-2 rounded-xl bg-[#F8F6F1] hover:bg-stone-200/70 border border-stone-200 text-xs font-semibold text-stone-700 flex items-center gap-2 transition">
+              <i class="fa-solid fa-image text-emerald-700"></i>
+              <span>Foto auswählen</span>
+              <input type="file" accept="image/*" class="hidden" onchange="cookbookApp.handleRecipePhotoUpload(event)">
+            </label>
+            <div class="flex-1 min-w-[180px]">
+              <div class="clearable-wrap"><input type="text" id="rec-image" placeholder="oder Bild-URL einfügen..." oninput="cookbookApp.updatePhotoPreview()" class="w-full px-3 py-2 rounded-xl bg-[#F8F6F1] border border-stone-200 text-xs" data-has-clear-btn="1"><button type="button" class="clear-field-btn hidden" aria-label="Feld leeren"><i class="fa-solid fa-xmark"></i></button></div>
+            </div>
+            <button type="button" id="clear-photo-btn" onclick="cookbookApp.clearRecipePhoto()" class="hidden px-2.5 py-2 rounded-xl bg-rose-50 text-rose-600 text-xs font-semibold">Entfernen</button>
+          </div>
+          <div id="rec-photo-preview-box" class="hidden pt-1">
+            <img id="rec-photo-preview" src="" alt="Vorschau" class="h-28 w-full object-cover rounded-2xl border border-stone-200">
+          </div>
+        </div>
+
+        <!-- Zutaten als Einzelfelder + Abschnitte -->
+        <div class="space-y-2">
+          <label class="block text-xs font-bold uppercase tracking-wider text-stone-500">Zutaten</label>
+          <div id="ingredient-rows" class="space-y-2"></div>
+          <div class="flex flex-wrap items-center gap-2 pt-1">
+            <button type="button" onclick="cookbookApp.addIngredientRow()" class="px-3 py-1.5 rounded-xl bg-[#EDF4EF] hover:bg-[#DFECE3] text-emerald-900 border border-emerald-900/10 text-xs font-semibold flex items-center gap-1.5 transition">
+              <i class="fa-solid fa-plus text-[11px]"></i>
+              <span>Zutat hinzufügen</span>
+            </button>
+            <button type="button" onclick="cookbookApp.addIngredientSectionRow()" class="px-3 py-1.5 rounded-xl bg-[#F8F6F1] hover:bg-stone-200/70 text-stone-700 border border-stone-200 text-xs font-semibold flex items-center gap-1.5 transition">
+              <i class="fa-solid fa-layer-group text-emerald-700 text-[11px]"></i>
+              <span>Abschnitt hinzufügen</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Zubereitungsschritte als Einzelfelder + Abschnitte -->
+        <div class="space-y-2">
+          <label class="block text-xs font-bold uppercase tracking-wider text-stone-500">Zubereitungsschritte</label>
+          <div id="step-rows" class="space-y-2"></div>
+          <div class="flex flex-wrap items-center gap-2 pt-1">
+            <button type="button" onclick="cookbookApp.addStepRow()" class="px-3 py-1.5 rounded-xl bg-[#EDF4EF] hover:bg-[#DFECE3] text-emerald-900 border border-emerald-900/10 text-xs font-semibold flex items-center gap-1.5 transition">
+              <i class="fa-solid fa-plus text-[11px]"></i>
+              <span>Schritt hinzufügen</span>
+            </button>
+            <button type="button" onclick="cookbookApp.addStepSectionRow()" class="px-3 py-1.5 rounded-xl bg-[#F8F6F1] hover:bg-stone-200/70 text-stone-700 border border-stone-200 text-xs font-semibold flex items-center gap-1.5 transition">
+              <i class="fa-solid fa-layer-group text-emerald-700 text-[11px]"></i>
+              <span>Abschnitt hinzufügen</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Anmerkungen -->
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-stone-500 mb-1">Anmerkungen</label>
+          <div class="clearable-wrap is-textarea"><textarea id="rec-notes" rows="2" placeholder="Nur echte Hinweise oder der Hauptlink des Beitrags..." class="w-full px-3.5 py-2 rounded-xl bg-[#F8F6F1] border border-stone-200 text-sm" data-has-clear-btn="1"></textarea><button type="button" class="clear-field-btn hidden" aria-label="Feld leeren"><i class="fa-solid fa-xmark"></i></button></div>
+        </div>
+
+        <div class="flex justify-end gap-2 pt-2 border-t border-stone-100">
+          <button type="button" onclick="cookbookApp.closeRecipeModal()" class="px-4 py-2.5 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700 text-xs sm:text-sm font-semibold">Abbrechen</button>
+          <button type="submit" class="px-5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs sm:text-sm font-semibold">Speichern</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Sammlung anlegen / bearbeiten Modal -->
+  <div id="collection-modal" onclick="if (event.target === this) cookbookApp.closeCollectionModal()" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 space-y-4 shadow-2xl animate-fade-in">
+      <div class="flex items-center justify-between border-b border-stone-100 pb-3">
+        <h3 id="col-modal-heading" class="font-serif-editorial text-xl font-bold text-[#1C231F]">Neue Sammlung</h3>
+        <button type="button" onclick="cookbookApp.closeCollectionModal()" class="text-stone-40

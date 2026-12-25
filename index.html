@@ -2488,7 +2488,8 @@ $1. ');
 
       async parseRecipeTextLocal(rawText, sourceUrl = '') {
         const normalizedText = this.stripMarkdown(this.preprocessCookbookPageText(rawText));
-        const rawLines = normalizedText.split(/?
+        const rawLines = normalizedText.split(/
+?
 /).map(l => l.trim()).filter(Boolean);
         if (!rawLines.length) return;
 
